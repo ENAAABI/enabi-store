@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عنابي | ENABI - متجر الجمال والعناية في سوريا</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        enabi: {
+                            DEFAULT: '#6D1A36',
+                            dark: '#4F1126',
+                            light: '#8E284B',
+                        },
+                        champagne: {
+                            DEFAULT: '#F5D78E',
+                            light: '#FCEAC0',
+                            dark: '#D4AF37',
+                        },
+                        blush: {
+                            DEFAULT: '#F9ECF0',
+                            dark: '#F1D4DE',
+                        },
+                        ivory: '#FFFBF7',
+                        rosegold: {
+                            DEFAULT: '#C99A7E',
+                            light: '#DEC0AC',
+                            dark: '#A8785B',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #2A0812;
+            background-image:
+                linear-gradient(180deg, rgba(42, 8, 18, 0.28) 0%, rgba(42, 8, 18, 0.42) 55%, rgba(28, 5, 12, 0.65) 100%),
+                url('./Gemini_Generated_Image_4c583a0598307b03.jpeg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #FFFBF7;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #24060F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C99A7E;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #DEC0AC;
+        }
+        .glass-header {
+            background: rgba(42, 8, 18, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glass-card {
+            background: rgba(255, 251, 247, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glass-dark-panel {
+            background: rgba(42, 8, 18, 0.35);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 40px -10px rgba(0, 0, 0, 0.45);
+        }
+        .hero-pattern {
+            background-image: radial-gradient(rgba(201, 154, 126, 0.22) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        /* Transparent Luxury Hero letting the 3D Burgundy background shine */
+        .enabi-satin-hero {
+            background: linear-gradient(110deg, rgba(42, 8, 18, 0.38) 0%, rgba(42, 8, 18, 0.22) 55%, rgba(42, 8, 18, 0.14) 100%);
+            position: relative;
+        }
+        .text-hero-shadow {
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+        }
+        .satin-wave-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 22% 32%, rgba(222, 192, 172, 0.12) 0%, transparent 35%),
+                radial-gradient(circle at 78% 68%, rgba(201, 154, 126, 0.12) 0%, transparent 38%);
+            pointer-events: none;
+        }
+        .gold-shimmer-particles {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 24%, rgba(235, 200, 150, 0.85), transparent),
+                radial-gradient(2px 2px at 26% 68%, rgba(222, 192, 172, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 42% 18%, rgba(255, 225, 180, 0.75), transparent),
+                radial-gradient(2.5px 2.5px at 64% 82%, rgba(201, 154, 126, 0.6), transparent),
+                radial-gradient(1.5px 1.5px at 78% 28%, rgba(245, 215, 165, 0.8), transparent),
+                radial-gradient(2px 2px at 88% 58%, rgba(222, 192, 172, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 52% 46%, rgba(255, 235, 200, 0.5), transparent),
+                radial-gradient(1.2px 1.2px at 18% 85%, rgba(245, 215, 165, 0.65), transparent);
+            opacity: 0.9;
+            pointer-events: none;
+            animation: shimmerFloat 8s ease-in-out infinite alternate;
+        }
+        @keyframes shimmerFloat {
+            0% { opacity: 0.7; transform: translateY(0px); }
+            100% { opacity: 1; transform: translateY(-6px); }
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        .toast-anim {
+            animation: fadeInUp 0.35s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-enabi selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-enabi text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <span id="announcementText">
+            <i class="fa-solid fa-sparkles text-rosegold-light mx-1"></i>
+            توصيل سريع وآمن لجميع المحافظات السورية • الدفع عند الاستلام • هدية مجانية للطلبات فوق 500,000 ل.س
+        </span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 glass-header border-b border-rosegold/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                
+                <!-- Brand Logo (SVG) -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-11 h-11 rounded-2xl bg-enabi flex items-center justify-center shadow-md shadow-black/40 border border-rosegold-light/40 group-hover:scale-105 transition-transform">
+                        <!-- Custom Enabi SVG Mark (Lotus / Drop / Sparkle) -->
+                        <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 8C32 8 15 26 15 39C15 48.3888 22.6112 56 32 56C41.3888 56 49 48.3888 49 39C49 26 32 8 32 8Z" fill="#F9ECF0" fill-opacity="0.2" stroke="#DEC0AC" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M32 18C32 18 23 30 23 38.5C23 43.7467 27.0294 48 32 48C36.9706 48 41 43.7467 41 38.5C41 30 32 18 32 18Z" fill="#C99A7E"/>
+                            <path d="M32 28L33.8 33.2L39 35L33.8 36.8L32 42L30.2 36.8L25 35L30.2 33.2L32 28Z" fill="#FFFBF7"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">عنابي</span>
+                            <span class="text-xs font-serif font-bold tracking-widest text-rosegold-light hidden sm:inline">| ENABI</span>
+                        </div>
+                        <p class="text-[11px] text-blush/80 font-medium" id="brandTagline">جمالكِ يبدأ من هنا</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+                    <i class="fa-solid fa-magnifying-glass text-rosegold-light absolute top-1/2 -translate-y-1/2 start-4"></i>
+                    <input type="text" id="searchInput" oninput="handleSearch(this.value)"
+                        class="w-full bg-white/15 border border-rosegold-light/30 text-white placeholder-blush/70 rounded-full py-2.5 ps-11 pe-4 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold-light/50 focus:bg-white/25 transition-all"
+                        placeholder="ابحثي عن سيروم، عطر، أحمر شفاه...">
+                </div>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- Currency Toggle -->
+                    <button onclick="toggleCurrency()" id="currencyBtn"
+                        class="px-3 py-2 rounded-full border border-rosegold-light/35 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5"
+                        title="تبديل العملة">
+                        <i class="fa-solid fa-coins text-rosegold-light"></i>
+                        <span id="currencyLabel">ل.س</span>
+                    </button>
+
+                    <!-- Language Toggle -->
+                    <button onclick="toggleLanguage()" id="langBtn"
+                        class="px-3 py-2 rounded-full border border-rosegold-light/35 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition-colors">
+                        EN
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="openCart()"
+                        class="relative bg-rosegold hover:bg-rosegold-light text-enabi-dark px-4 py-2.5 rounded-full font-extrabold text-sm shadow-md shadow-black/30 flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="hidden sm:inline" id="cartBtnText">السلة</span>
+                        <span id="cartCount" class="absolute -top-1.5 -end-1.5 bg-enabi text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center ring-2 ring-rosegold-light">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="md:hidden pb-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass text-rosegold-light absolute top-1/2 -translate-y-1/2 start-4"></i>
+                    <input type="text" id="mobileSearchInput" oninput="handleSearch(this.value)"
+                        class="w-full bg-white/15 border border-rosegold-light/30 text-white placeholder-blush/70 rounded-full py-2 ps-11 pe-4 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold-light/50 focus:bg-white/25 transition-all"
+                        placeholder="ابحثي عن سيروم، عطر، أحمر شفاه...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="enabi-satin-hero overflow-hidden border-b-4 border-champagne/60 shadow-2xl">
+        <!-- Explicit Background Showcase Image for maximum reliability -->
+        <img id="heroBgImage" src="./Gemini_Generated_Image_4c583a0598307b03.jpeg" alt="خلفية منتجات عنابي الفاخرة"
+             class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-95 -z-10"
+             onerror="this.style.display='none'">
+        <!-- Satin Waves & Golden Shimmer Layers -->
+        <div class="satin-wave-overlay"></div>
+        <div class="gold-shimmer-particles"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-start space-y-5 glass-dark-panel p-6 sm:p-8 rounded-3xl border border-champagne/30 shadow-2xl">
+                    <span class="inline-flex items-center gap-2 bg-[#4A0A20]/55 backdrop-blur-md text-champagne border border-champagne/60 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-lg shadow-black/20">
+                        <i class="fa-solid fa-wand-magic-sparkles text-champagne"></i>
+                        <span id="heroBadge">منتجات أصلية 100% مختارة بعناية</span>
+                    </span>
+                    <h1 id="heroTitle" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight text-hero-shadow">
+                        إشراقة أنوثتكِ تبدأ مع <span class="text-champagne">عنابي</span>
+                    </h1>
+                    <p id="heroDesc" class="text-white/95 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed text-hero-shadow">
+                        وجهتكِ الأولى لمستحضرات التجميل، العناية بالبشرة والشعر، والعطور الفاخرة في سوريا. تسوّقي بسهولة مع خدمة التوصيل السريع لجميع المحافظات والدفع عند الاستلام.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#productsSection" class="bg-gradient-to-r from-champagne to-[#E8BE65] hover:from-champagne-light hover:to-champagne text-enabi-dark px-8 py-3.5 rounded-full font-extrabold shadow-xl shadow-black/30 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                            <span id="heroCta">تصفّحي العروض الآن</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <button onclick="filterCategory('gifts'); document.getElementById('productsSection').scrollIntoView({behavior:'smooth'});"
+                            class="bg-[#4A0A20]/45 hover:bg-[#4A0A20]/70 backdrop-blur-md text-white border border-champagne/50 px-6 py-3.5 rounded-full font-bold shadow-lg transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-gift text-champagne"></i>
+                            <span id="heroGiftBtn">مجموعات الهدايا</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-4 text-xs sm:text-sm font-semibold text-white">
+                        <div class="flex items-center gap-2 bg-[#4A0A20]/35 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/15">
+                            <i class="fa-solid fa-truck-fast text-champagne text-base"></i>
+                            <span id="trust1">توصيل لكل المحافظات</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-[#4A0A20]/35 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/15">
+                            <i class="fa-solid fa-hand-holding-dollar text-champagne text-base"></i>
+                            <span id="trust2">الدفع عند الاستلام</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-[#4A0A20]/35 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/15">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
+                            <span id="trust3">طلب سريع عبر واتساب</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decorative Visual Card with explicit <img> -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div class="bg-[#2A0812]/40 backdrop-blur-md rounded-[2.5rem] p-4 text-white shadow-2xl shadow-black/50 border border-champagne/55 relative overflow-hidden">
+                            <div class="relative rounded-[1.8rem] overflow-hidden border border-champagne/40 shadow-lg aspect-[4/3]">
+                                <img id="heroShowcaseImg" src="./Gemini_Generated_Image_4c583a0598307b03.jpeg" alt="مجموعة عنابي الفاخرة"
+                                     class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="relative z-10 flex flex-col items-center text-center space-y-2.5 pt-4 pb-2 px-2">
+                                <div class="font-serif text-2xl tracking-widest text-champagne drop-shadow-md">ENABI</div>
+                                <p id="heroCardText" class="text-xs sm:text-sm text-white/95 leading-relaxed">
+                                    خصومات موسمية تصل إلى 20% على مجموعات العناية بالبشرة والعطور الفرنسية الفاخرة
+                                </p>
+                                <div class="bg-[#3D0819]/65 backdrop-blur-sm rounded-full px-4 py-1.5 text-[11px] font-bold border border-champagne/55 text-champagne">
+                                    <i class="fa-solid fa-shield-heart text-champagne mx-1"></i>
+                                    <span id="heroCardBadge">ضمان الجودة والأصالة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content: Categories & Products -->
+    <main id="productsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Section Title inside Glass Panel -->
+        <div class="glass-dark-panel rounded-3xl p-6 border border-rosegold-light/25 shadow-xl flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <h2 id="catalogTitle" class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-sm">تشكيلة عنابي المختارة</h2>
+                <p id="catalogSubtitle" class="text-blush/85 text-sm mt-1">اختاري ما يناسب جمالكِ وأضيفيه إلى السلة بخطوة واحدة</p>
+            </div>
+            <div class="text-sm font-bold text-rosegold-light" id="productCountDisplay">عرض 12 منتجاً</div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6 no-scrollbar" id="categoryTabs">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden glass-dark-panel rounded-3xl border border-rosegold-light/25 text-center py-16 px-4">
+            <div class="w-20 h-20 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-magnifying-glass text-2xl text-rosegold-light"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white" id="emptyTitle">لم نجد منتجات مطابقة</h3>
+            <p class="text-sm text-blush/80 mt-1" id="emptyDesc">جرّبي البحث بكلمة أخرى أو تصفحي جميع الأقسام</p>
+            <button onclick="resetFilters()" class="mt-4 bg-rosegold text-enabi-dark px-5 py-2 rounded-full text-sm font-bold hover:bg-rosegold-light transition-colors" id="resetBtn">
+                عرض كل المنتجات
+            </button>
+        </div>
+    </main>
+
+    <!-- Full-Width Luxury Burgundy Promo Banner -->
+    <section class="enabi-satin-hero py-10 sm:py-12 my-4 border-y-2 border-champagne/50 shadow-xl overflow-hidden">
+        <div class="satin-wave-overlay"></div>
+        <div class="gold-shimmer-particles"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-start">
+            <div class="space-y-2">
+                <span class="inline-flex items-center gap-1.5 text-champagne text-xs font-bold tracking-wide bg-[#4A0A20]/55 px-3.5 py-1 rounded-full border border-champagne/40">
+                    <i class="fa-solid fa-crown"></i>
+                    <span id="promoBadge">عرض خاص لفترة محدودة</span>
+                </span>
+                <h3 id="promoTitle" class="text-2xl sm:text-3xl font-extrabold text-white text-hero-shadow">
+                    توصيل <span class="text-champagne">مجاني بالكامل</span> للطلبات فوق 500,000 ل.س
+                </h3>
+                <p id="promoDesc" class="text-white/90 text-sm max-w-xl">
+                    اطلبي الآن مجموعتكِ المفضلة واستمتعي بهدية عناية مجانية مع كل طلب يصل إلى باب منزلكِ في كافة المحافظات السورية.
+                </p>
+            </div>
+            <button onclick="openCart()"
+                class="shrink-0 bg-gradient-to-r from-champagne to-[#E8BE65] hover:from-champagne-light hover:to-champagne text-enabi-dark font-extrabold px-8 py-3.5 rounded-full shadow-xl transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="promoCta">تفقّدي سلتكِ الآن</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-enabi-dark text-white mt-12 border-t-4 border-rosegold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brand Info -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl font-extrabold text-white">عنابي</span>
+                        <span class="text-sm font-serif tracking-widest text-rosegold-light">| ENABI</span>
+                    </div>
+                    <p id="footerDesc" class="text-sm text-blush/80 leading-relaxed max-w-sm">
+                        متجركِ الموثوق لمستحضرات التجميل والعناية الأصلية في سوريا. نصل إلى باب منزلكِ في كافة المحافظات بسرعة وأمان.
+                    </p>
+                </div>
+
+                <!-- Delivery & Payment -->
+                <div class="space-y-3">
+                    <h4 id="footerDeliveryTitle" class="font-bold text-rosegold-light text-base">التوصيل والدفع داخل سوريا</h4>
+                    <ul class="text-sm text-blush/80 space-y-2">
+                        <li><i class="fa-solid fa-check text-rosegold mx-1.5"></i> <span id="footerD1">دمشق وريف دمشق خلال 24 ساعة</span></li>
+                        <li><i class="fa-solid fa-check text-rosegold mx-1.5"></i> <span id="footerD2">حلب، حمص، حماة، اللاذقية، طرطوس وباقي المحافظات خلال 2-3 أيام</span></li>
+                        <li><i class="fa-solid fa-check text-rosegold mx-1.5"></i> <span id="footerD3">الدفع نقداً عند الاستلام (بالليرة السورية أو ما يعادلها)</span></li>
+                    </ul>
+                </div>
+
+                <!-- Owner & Contact -->
+                <div class="space-y-3">
+                    <h4 id="footerContactTitle" class="font-bold text-rosegold-light text-base">تواصل معنا</h4>
+                    <p class="text-sm text-blush/80 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                        <span dir="ltr">+963 9XX XXX XXX</span>
+                    </p>
+                    <div class="pt-3">
+                        <button onclick="openAdminModal()"
+                            class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-blush border border-white/20 px-4 py-2 rounded-full text-xs font-bold transition-colors">
+                            <i class="fa-solid fa-gear text-rosegold-light"></i>
+                            <span id="adminBtnText">إدارة المنتجات (للمالك)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blush/70">
+                <p id="copyrightText">© 2026 متجر عنابي | ENABI — جميع الحقوق محفوظة.</p>
+                <p id="localNote">البيانات والإضافات الخاصة بكِ محفوظة محلياً بأمان في متصفحكِ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-over Cart Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden transition-opacity" onclick="closeCart()"></div>
+    <aside id="cartDrawer" class="fixed top-0 end-0 h-full w-full max-w-md bg-ivory text-[#2D1B22] z-50 shadow-2xl transform translate-x-full rtl:-translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cart Header -->
+        <div class="bg-enabi text-white p-5 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-rosegold-light text-lg"></i>
+                <h3 class="font-bold text-lg" id="cartDrawerTitle">سلة التسوق</h3>
+            </div>
+            <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Scrollable Area -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Cart Checkout Footer -->
+        <div id="cartFooter" class="border-t border-blush-dark bg-white p-5 space-y-3 shrink-0 shadow-[0_-10px_25px_rgba(0,0,0,0.04)]">
+            <!-- Governorate Select -->
+            <div>
+                <label class="block text-xs font-bold text-enabi mb-1" id="govLabel">اختاري المحافظة لحساب التوصيل:</label>
+                <select id="govSelect" onchange="renderCart()" class="w-full bg-blush/50 border border-blush-dark rounded-xl py-2 px-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-enabi/30">
+                    <!-- Rendered by JS -->
+                </select>
+            </div>
+
+            <!-- Customer Details -->
+            <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="custName" placeholder="الاسم الكامل" class="bg-ivory border border-blush-dark rounded-xl py-2 px-3 text-xs focus:outline-none focus:ring-2 focus:ring-enabi/30">
+                <input type="tel" id="custPhone" placeholder="رقم الموبايل" dir="ltr" class="bg-ivory border border-blush-dark rounded-xl py-2 px-3 text-xs text-end focus:outline-none focus:ring-2 focus:ring-enabi/30">
+            </div>
+            <input type="text" id="custAddress" placeholder="العنوان التفصيلي (الحي / الشارع)" class="w-full bg-ivory border border-blush-dark rounded-xl py-2 px-3 text-xs focus:outline-none focus:ring-2 focus:ring-enabi/30">
+
+            <!-- Totals -->
+            <div class="pt-2 space-y-1 text-sm border-t border-blush">
+                <div class="flex justify-between text-gray-600">
+                    <span id="subtotalLabel">المجموع الفرعي:</span>
+                    <span id="cartSubtotal" class="font-semibold">0 ل.س</span>
+                </div>
+                <div class="flex justify-between text-gray-600">
+                    <span id="shippingLabel">أجور التوصيل:</span>
+                    <span id="cartShipping" class="font-semibold">0 ل.س</span>
+                </div>
+                <div class="flex justify-between text-enabi font-extrabold text-base pt-1">
+                    <span id="totalLabel">المجموع النهائي:</span>
+                    <span id="cartTotal">0 ل.س</span>
+                </div>
+            </div>
+
+            <!-- WhatsApp Checkout Button -->
+            <button onclick="checkoutWhatsApp()"
+                class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold text-sm shadow-lg shadow-green-600/20 flex items-center justify-center gap-2 transition-all active:scale-95">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span id="whatsappBtnText">إتمام الطلب عبر واتساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Product Details Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onclick="if(event.target === this) closeProductModal()">
+        <div class="bg-ivory text-[#2D1B22] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-blush-dark animate-[fadeInUp_0.25s_ease-out]">
+            <div class="grid grid-cols-1 sm:grid-cols-2">
+                <div id="modalVisual" class="p-8 flex flex-col items-center justify-center relative min-h-[220px]">
+                    <!-- Visual icon container -->
+                </div>
+                <div class="p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <span id="modalBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blush text-enabi"></span>
+                            <button onclick="closeProductModal()" class="text-gray-400 hover:text-enabi transition-colors">
+                                <i class="fa-solid fa-xmark text-xl"></i>
+                            </button>
+                        </div>
+                        <h3 id="modalTitle" class="text-xl font-extrabold text-enabi mt-3"></h3>
+                        <p id="modalMeta" class="text-xs text-rosegold-dark font-semibold mt-1"></p>
+                        <div id="modalPrice" class="text-2xl font-extrabold text-enabi mt-3"></div>
+                        <p id="modalDesc" class="text-sm text-gray-600 leading-relaxed mt-3"></p>
+                        <div class="mt-4 bg-blush/60 rounded-2xl p-3 space-y-1.5 text-xs text-gray-700">
+                            <div><strong class="text-enabi" id="modalUsageLabel">طريقة الاستخدام:</strong> <span id="modalUsage"></span></div>
+                            <div><strong class="text-enabi" id="modalIngLabel">أبرز المكونات:</strong> <span id="modalIng"></span></div>
+                        </div>
+                    </div>
+                    <button id="modalAddBtn" class="w-full bg-enabi hover:bg-enabi-dark text-white py-3 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="modalAddText">أضف إلى السلة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal (Owner) -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onclick="if(event.target === this) closeAdminModal()">
+        <div class="bg-white text-[#2D1B22] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+            <div class="bg-enabi text-white p-5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-sliders text-rosegold-light"></i>
+                    <h3 class="font-bold text-lg" id="adminModalTitle">لوحة إدارة المنتجات (محلية)</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="overflow-y-auto p-6 space-y-6">
+                <!-- Store Settings (WhatsApp Number & Exchange Rate) -->
+                <div class="bg-blush/50 rounded-2xl p-4 border border-blush-dark">
+                    <h4 class="font-bold text-enabi text-sm mb-3"><i class="fa-solid fa-store mx-1"></i> إعدادات المتجر السريعة</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">رقم واتساب لاستقبال الطلبات (بدون +)</label>
+                            <input type="text" id="adminWhatsapp" dir="ltr" class="w-full bg-white border border-blush-dark rounded-xl py-2 px-3 text-sm" placeholder="9639XXXXXXXX">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">سعر صرف الدولار (ل.س مقابل 1$)</label>
+                            <input type="number" id="adminRate" class="w-full bg-white border border-blush-dark rounded-xl py-2 px-3 text-sm" placeholder="14000">
+                        </div>
+                    </div>
+                    <button onclick="saveStoreSettings()" class="mt-3 bg-enabi text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-enabi-dark transition-colors">
+                        حفظ الإعدادات
+                    </button>
+                </div>
+
+                <!-- Custom Background Upload (Saved locally) -->
+                <div class="bg-blush/50 rounded-2xl p-4 border border-blush-dark">
+                    <h4 class="font-bold text-enabi text-sm mb-2"><i class="fa-solid fa-image mx-1"></i> تغيير الخلفية (اختياري)</h4>
+                    <p class="text-xs text-gray-600 mb-3">يمكنكِ رفع صورة خلفية مخصصة من جهازكِ ليتم حفظها محلياً وتطبيقها فوراً على المتجر.</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="cursor-pointer bg-rosegold-dark hover:bg-enabi text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-upload"></i>
+                            <span>تغيير الخلفية</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleBgUpload(event)">
+                        </label>
+                        <button onclick="resetBgImage()" class="bg-white hover:bg-red-50 text-red-600 border border-red-200 text-xs font-bold px-4 py-2 rounded-xl transition-colors">
+                            استعادة الخلفية الافتراضية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add New Product Form -->
+                <div class="bg-ivory rounded-2xl p-4 border border-blush-dark">
+                    <h4 class="font-bold text-enabi text-sm mb-3"><i class="fa-solid fa-plus-circle mx-1"></i> إضافة منتج جديد</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="text" id="newProdName" placeholder="اسم المنتج (عربي)" class="bg-white border border-blush-dark rounded-xl py-2 px-3 text-sm">
+                        <input type="number" id="newProdPrice" placeholder="السعر بالليرة (ل.س)" class="bg-white border border-blush-dark rounded-xl py-2 px-3 text-sm">
+                        <select id="newProdCat" class="bg-white border border-blush-dark rounded-xl py-2 px-3 text-sm">
+                            <option value="skincare">العناية بالبشرة</option>
+                            <option value="makeup">المكياج</option>
+                            <option value="perfumes">العطور</option>
+                            <option value="haircare">العناية بالشعر</option>
+                            <option value="gifts">مجموعات الهدايا</option>
+                        </select>
+                        <input type="text" id="newProdMeta" placeholder="الحجم / نوع البشرة (مثال: 30 مل)" class="bg-white border border-blush-dark rounded-xl py-2 px-3 text-sm">
+                        <input type="text" id="newProdDesc" placeholder="وصف مختصر للمنتج" class="sm:col-span-2 bg-white border border-blush-dark rounded-xl py-2 px-3 text-sm">
+                    </div>
+                    <button onclick="addNewProduct()" class="mt-3 bg-rosegold-dark hover:bg-enabi text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors">
+                        <i class="fa-solid fa-plus mx-1"></i> إضافة للمتجر
+                    </button>
+                </div>
+
+                <!-- Existing Products Quick Price Edit -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-enabi text-sm">تعديل أسعار المنتجات الحالية</h4>
+                        <button onclick="resetDemoData()" class="text-xs text-red-600 hover:underline font-semibold">استعادة المنتجات الافتراضية</button>
+                    </div>
+                    <div id="adminProductsList" class="space-y-2 max-h-60 overflow-y-auto pe-1">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 start-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // ==========================================
+        // 1. DEFAULT DATA & LOCAL STORAGE MANAGEMENT
+        // ==========================================
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1,
+                cat: 'skincare',
+                badgeAr: 'الأكثر مبيعاً',
+                badgeEn: 'Best Seller',
+                nameAr: 'سيروم النياسيناميد والزنك النقي',
+                nameEn: 'Niacinamide 10% + Zinc Serum',
+                metaAr: '30 مل • للبشرة الدهنية والمختلطة',
+                metaEn: '30 ml • Oily & Combo Skin',
+                priceSYP: 185000,
+                descAr: 'سيروم مركز لتقليص المسام الواسعة وتوحيد لون البشرة والتحكم بإفراز الدهون دون التسبب بالجفاف.',
+                descEn: 'Concentrated serum to minimize pores, balance oil production, and brighten skin tone.',
+                usageAr: 'يُوضع 3 قطرات صباحاً ومساءً على بشرة نظيفة قبل المرطب.',
+                usageEn: 'Apply 3 drops morning and night onto clean skin before moisturizer.',
+                ingAr: 'نياسيناميد 10%، زنك PCA، خلاصة الصبار.',
+                ingEn: 'Niacinamide 10%, Zinc PCA, Aloe Extract.',
+                icon: 'fa-droplet',
+                gradient: 'from-[#F9ECF0] to-[#F0D3DE]',
+                iconColor: 'text-[#6D1A36]'
+            },
+            {
+                id: 2,
+                cat: 'skincare',
+                badgeAr: 'جديد',
+                badgeEn: 'New',
+                nameAr: 'واقي شمس جل شفاف SPF 50+',
+                nameEn: 'Invisible Sun Gel SPF 50+',
+                metaAr: '50 مل • لجميع أنواع البشرة',
+                metaEn: '50 ml • All Skin Types',
+                priceSYP: 210000,
+                descAr: 'حماية فائقة من أشعة الشمس الضارة بتركيبة مائية سريعة الامتصاص لا تترك أي أثر أبيض أو لمعان مزعج.',
+                descEn: 'Ultra-light gel sunscreen with zero white cast and matte finish suitable for hot weather.',
+                usageAr: 'تُوضع كمية كافية قبل التعرض للشمس بـ 15 دقيقة وتُجدد كل ساعتين.',
+                usageEn: 'Apply generously 15 minutes before sun exposure.',
+                ingAr: 'هيالورونيك أسيد، فيتامين E، فلاتر UV آمنة.',
+                ingEn: 'Hyaluronic Acid, Vitamin E, Safe UV Filters.',
+                icon: 'fa-sun',
+                gradient: 'from-[#FFF3E6] to-[#F7DEC8]',
+                iconColor: 'text-[#C99A7E]'
+            },
+            {
+                id: 3,
+                cat: 'makeup',
+                badgeAr: 'الأكثر مبيعاً',
+                badgeEn: 'Best Seller',
+                nameAr: 'أحمر شفاه مخملي عنابي - Enabi Velvet',
+                nameEn: 'Enabi Velvet Matte Lipstick',
+                metaAr: 'درجة #04 عنابي ملكي • ثبات 12 ساعة',
+                metaEn: 'Shade #04 Royal Burgundy • 12h Wear',
+                priceSYP: 115000,
+                descAr: 'لون غني ومخملي بلمسة واحدة لا يسبب تشقق الشفاه، مثالي للإطلالات اليومية والمسائية الفاخرة.',
+                descEn: 'Rich velvet matte pigment with one-swipe coverage that keeps lips soft and hydrated.',
+                usageAr: 'يُمرر مباشرة على الشفاه، ويمكن تحديد الأطراف لقوام أكثر امتلاءً.',
+                usageEn: 'Swipe directly onto lips for an effortless bold look.',
+                ingAr: 'زبدة الشيا، زيت الجوجوبا، فيتامين E.',
+                ingEn: 'Shea Butter, Jojoba Oil, Vitamin E.',
+                icon: 'fa-kiss-wink-heart',
+                gradient: 'from-[#6D1A36] to-[#962D50]',
+                iconColor: 'text-[#F9ECF0]'
+            },
+            {
+                id: 4,
+                cat: 'perfumes',
+                badgeAr: 'فاخر',
+                badgeEn: 'Luxury',
+                nameAr: 'عطر روز عنابي أو دو بارفان',
+                nameEn: 'Rose Enabi Eau De Parfum',
+                metaAr: '100 مل • فواحان وثبات عالي',
+                metaEn: '100 ml • Long Lasting',
+                priceSYP: 420000,
+                descAr: 'مزيج آسر من الورد الدمشقي الفاخر، الفانيليا الدافئة، ولمسة ناعمة من المسك الأبيض والعنبر.',
+                descEn: 'Captivating blend of Damask Rose, warm vanilla, white musk, and soft amber.',
+                usageAr: 'يُرش على نقاط النبض (المعصمين وخلف الأذنين) لثبات يدوم طويلاً.',
+                usageEn: 'Spray onto pulse points for all-day elegance.',
+                ingAr: 'الورد الدمشقي، الفانيليا، العنبر، المسك.',
+                ingEn: 'Damask Rose, Vanilla, Amber, White Musk.',
+                icon: 'fa-spray-can-sparkles',
+                gradient: 'from-[#F6E6EB] to-[#E6C7D2]',
+                iconColor: 'text-[#6D1A36]'
+            },
+            {
+                id: 5,
+                cat: 'haircare',
+                badgeAr: 'عرض خاص',
+                badgeEn: 'Special Offer',
+                nameAr: 'ماسك الأركان والكيراتين للشعر التالف',
+                nameEn: 'Argan & Keratin Repair Hair Mask',
+                metaAr: '300 مل • يمنح لمعاناً فورياً',
+                metaEn: '300 ml • Deep Repair',
+                priceSYP: 165000,
+                descAr: 'يعيد الحيوية والنعومة للشعر الجاف والمصبوغ ويقلل من التقصف والهيشان من أول استخدام.',
+                descEn: 'Restores softness and shine to dry or color-treated hair while taming frizz.',
+                usageAr: 'يُوضع على أطراف الشعر الرطب لمدة 10 دقائق ثم يُشطف جيداً.',
+                usageEn: 'Apply to damp hair ends for 10 minutes then rinse.',
+                ingAr: 'زيت الأركان المغربي، كيراتين نباتي، بانثينول.',
+                ingEn: 'Moroccan Argan Oil, Plant Keratin, Panthenol.',
+                icon: 'fa-spa',
+                gradient: 'from-[#F7EFE8] to-[#E5CFC0]',
+                iconColor: 'text-[#A8785B]'
+            },
+            {
+                id: 6,
+                cat: 'makeup',
+                badgeAr: 'جديد',
+                badgeEn: 'New',
+                nameAr: 'ماسكارا تكثيف وتطويل الرموش',
+                nameEn: 'Volume & Lift Lash Mascara',
+                metaAr: 'أسود فاحم • لا تسبب تكتل',
+                metaEn: 'Jet Black • Clump Free',
+                priceSYP: 130000,
+                descAr: 'فرشاة سيليكون مصممة خصيصاً لفصل كل رمش ومنحه كثافة وطولاً ساحراً طوال اليوم.',
+                descEn: 'Custom silicone wand lifts, separates, and volumizes every lash.',
+                usageAr: 'تُطبق من الجذور حتى الأطراف بحركة متعرجة لطيفة.',
+                usageEn: 'Apply from roots to tips in a gentle zigzag motion.',
+                ingAr: 'شمع العسل الطبيعي، زيت الخروع، البانثينول.',
+                ingEn: 'Natural Beeswax, Castor Oil, Panthenol.',
+                icon: 'fa-eye',
+                gradient: 'from-[#EFE6EA] to-[#D8C3CD]',
+                iconColor: 'text-[#4F1126]'
+            },
+            {
+                id: 7,
+                cat: 'skincare',
+                badgeAr: 'الأكثر مبيعاً',
+                badgeEn: 'Best Seller',
+                nameAr: 'كريم الهيالورونيك المرطب العميق',
+                nameEn: 'Hyaluronic Aqua Boost Cream',
+                metaAr: '50 مل • ترطيب 48 ساعة',
+                metaEn: '50 ml • 48h Hydration',
+                priceSYP: 175000,
+                descAr: 'تركيبة خفيفة غنية بحمض الهيالورونيك تمنح البشرة امتلاءً ونضارة فورية دون سد المسام.',
+                descEn: 'Lightweight aqua-gel cream infused with hyaluronic acid for plump glowing skin.',
+                usageAr: 'يُوضع صباحاً ومساءً بعد السيروم بحركات تدليك لطيفة.',
+                usageEn: 'Massage gently onto face and neck morning and night.',
+                ingAr: 'حمض الهيالورونيك، سيراميد، ماء الورد.',
+                ingEn: 'Hyaluronic Acid, Ceramides, Rose Water.',
+                icon: 'fa-cloud-rain',
+                gradient: 'from-[#EBF3F7] to-[#D6E6EE]',
+                iconColor: 'text-[#4B6B7D]'
+            },
+            {
+                id: 8,
+                cat: 'gifts',
+                badgeAr: 'عرض خاص',
+                badgeEn: 'Bundle Deal',
+                nameAr: 'بوكس الإشراقة الملكي (3 قطع)',
+                nameEn: 'Royal Glow Gift Box (3 Pcs)',
+                metaAr: 'سيروم + مرطب + أحمر شفاه',
+                metaEn: 'Serum + Cream + Lipstick',
+                priceSYP: 410000,
+                descAr: 'مجموعة هدايا أنيقة مغلفة بعناية فاخرة بلون عنابي وذهبي وردي، مثالية للمناسبات وأعياد الميلاد.',
+                descEn: 'Curated luxury gift box wrapped in burgundy & rose gold, ideal for special occasions.',
+                usageAr: 'تأتي جاهزة للإهداء مع بطاقة معايدة أنيقة مجانية.',
+                usageEn: 'Ready to gift with a complimentary greeting card.',
+                ingAr: 'تشمل منتجات طبيعية وموثوقة 100%.',
+                ingEn: 'Includes 3 full-size customer favorites.',
+                icon: 'fa-gift',
+                gradient: 'from-[#6D1A36] to-[#B05C73]',
+                iconColor: 'text-[#FFFBF7]'
+            },
+            {
+                id: 9,
+                cat: 'haircare',
+                badgeAr: 'جديد',
+                badgeEn: 'New',
+                nameAr: 'شامبو خالي من السلفات بماء الأرز',
+                nameEn: 'Rice Water Sulfate-Free Shampoo',
+                metaAr: '400 مل • لطيف على الفروة',
+                metaEn: '400 ml • Gentle Formula',
+                priceSYP: 145000,
+                descAr: 'ينظف الشعر بلطف ويقوي البصيلات بفضل بروتين الأرز الطبيعي، ممتاز للشعر المعالج بالبروتين.',
+                descEn: 'Gently cleanses and strengthens strands with fermented rice protein.',
+                usageAr: 'يُدلك على فروة الرأس المبللة حتى تتكون رغوة ناعمة ثم يُشطف.',
+                usageEn: 'Massage onto wet scalp, lather, and rinse thoroughly.',
+                ingAr: 'ماء الأرز المخمر، زيت جوز الهند، بيوتين.',
+                ingEn: 'Rice Water, Coconut Oil, Biotin.',
+                icon: 'fa-pump-soap',
+                gradient: 'from-[#F9F2E7] to-[#EBD8BF]',
+                iconColor: 'text-[#96684C]'
+            },
+            {
+                id: 10,
+                cat: 'perfumes',
+                badgeAr: 'الأكثر مبيعاً',
+                badgeEn: 'Best Seller',
+                nameAr: 'معطر جسم وشعر - فانيليا ومسك',
+                nameEn: 'Vanilla & Musk Hair & Body Mist',
+                metaAr: '250 مل • خالي من الكحول المضر',
+                metaEn: '250 ml • Gentle Mist',
+                priceSYP: 155000,
+                descAr: 'رائحة ناعمة ومنعشة تدوم لساعات وتمنحكِ إحساساً بالنظافة والانتعاش طوال اليوم.',
+                descEn: 'Soft everyday mist that leaves a delicate trail of vanilla and clean musk.',
+                usageAr: 'يُرش على الجسم والشعر بعد الاستحمام أو عند الحاجة.',
+                usageEn: 'Spritz generously over hair and body after showering.',
+                ingAr: 'فانيليا مدغشقر، مسك أبيض، جلسرين مرطب.',
+                ingEn: 'Madagascar Vanilla, White Musk, Glycerin.',
+                icon: 'fa-wind',
+                gradient: 'from-[#FDF0F4] to-[#EED5DE]',
+                iconColor: 'text-[#8E284B]'
+            },
+            {
+                id: 11,
+                cat: 'makeup',
+                badgeAr: 'عرض خاص',
+                badgeEn: 'Special Offer',
+                nameAr: 'باليت ظلال عيون بدرجات النود والعنابي',
+                nameEn: 'Nude & Burgundy Eyeshadow Palette',
+                metaAr: '9 ألوان مطفية ولامعة',
+                metaEn: '9 Matte & Shimmer Shades',
+                priceSYP: 195000,
+                descAr: 'تدرجات لونية متناغمة وسهلة الدمج تناسب إطلالة الصباح الناعمة وسهرات المساء الجذابة.',
+                descEn: 'Highly pigmented, easy-to-blend shades for both daytime and glam evening looks.',
+                usageAr: 'تُطبق الألوان المطفية بالفرشاة واللامعة بأطراف الأصابع لثبات أعلى.',
+                usageEn: 'Blend mattes with a brush and pat shimmers with your fingertip.',
+                ingAr: 'أصباغ معدنية ناعمة، خلاصة البابونج.',
+                ingEn: 'Mineral Pigments, Chamomile Extract.',
+                icon: 'fa-palette',
+                gradient: 'from-[#F4E4E9] to-[#D6B0BD]',
+                iconColor: 'text-[#6D1A36]'
+            },
+            {
+                id: 12,
+                cat: 'gifts',
+                badgeAr: 'جديد',
+                badgeEn: 'New',
+                nameAr: 'مجموعة العناية المسائية الكاملة',
+                nameEn: 'Night Care Complete Ritual',
+                metaAr: 'سيروم + معطر جسم + ماسك شعر',
+                metaEn: 'Serum + Mist + Hair Mask',
+                priceSYP: 460000,
+                descAr: 'هدية مثالية للاسترخاء والعناية المتكاملة بالنفس، تصل بتغليف أنيق ومميز.',
+                descEn: 'The ultimate self-care trio wrapped in Enabi signature packaging.',
+                usageAr: 'تُستخدم كروتين عناية أسبوعي ويومي.',
+                usageEn: 'Enjoy as your complete evening self-care ritual.',
+                ingAr: 'مجموعة مختارة من أفضل منتجات عنابي.',
+                ingEn: 'Curated Enabi customer favorites.',
+                icon: 'fa-heart',
+                gradient: 'from-[#F9ECF0] to-[#E5C4D0]',
+                iconColor: 'text-[#6D1A36]'
+            }
+        ];
+
+        const GOVERNORATES = [
+            { id: 'damascus', nameAr: 'دمشق (ضمن المدينة)', nameEn: 'Damascus City', fee: 15000 },
+            { id: 'rif_damascus', nameAr: 'ريف دمشق', nameEn: 'Rif Dimashq', fee: 20000 },
+            { id: 'aleppo', nameAr: 'حلب', nameEn: 'Aleppo', fee: 25000 },
+            { id: 'homs', nameAr: 'حمص', nameEn: 'Homs', fee: 25000 },
+            { id: 'hama', nameAr: 'حماة', nameEn: 'Hama', fee: 25000 },
+            { id: 'latakia', nameAr: 'اللاذقية', nameEn: 'Latakia', fee: 25000 },
+            { id: 'tartus', nameAr: 'طرطوس', nameEn: 'Tartus', fee: 25000 },
+            { id: 'daraa', nameAr: 'درعا', nameEn: 'Daraa', fee: 30000 },
+            { id: 'sweida', nameAr: 'السويداء', nameEn: 'As-Suwayda', fee: 30000 },
+            { id: 'deir', nameAr: 'دير الزور', nameEn: 'Deir ez-Zor', fee: 35000 },
+            { id: 'hasakah', nameAr: 'الحسكة / القامشلي', nameEn: 'Al-Hasakah', fee: 35000 },
+            { id: 'raqqa', nameAr: 'الرقة', nameEn: 'Raqqa', fee: 35000 }
+        ];
+
+        const CATEGORIES = [
+            { id: 'all', nameAr: 'الكل', nameEn: 'All', icon: 'fa-border-all' },
+            { id: 'skincare', nameAr: 'العناية بالبشرة', nameEn: 'Skincare', icon: 'fa-droplet' },
+            { id: 'makeup', nameAr: 'المكياج', nameEn: 'Makeup', icon: 'fa-kiss-wink-heart' },
+            { id: 'perfumes', nameAr: 'العطور', nameEn: 'Perfumes', icon: 'fa-spray-can-sparkles' },
+            { id: 'haircare', nameAr: 'العناية بالشعر', nameEn: 'Haircare', icon: 'fa-spa' },
+            { id: 'gifts', nameAr: 'مجموعات الهدايا', nameEn: 'Gift Sets', icon: 'fa-gift' }
+        ];
+
+        // App State
+        let products = JSON.parse(localStorage.getItem('enabi_products')) || DEFAULT_PRODUCTS;
+        let cart = JSON.parse(localStorage.getItem('enabi_cart')) || [];
+        let settings = JSON.parse(localStorage.getItem('enabi_settings')) || {
+            whatsapp: '963900000000',
+            usdRate: 14000
+        };
+        let currentLang = 'ar';
+        let currentCurrency = 'SYP'; // 'SYP' or 'USD'
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        // ==========================================
+        // 2. TRANSLATIONS & FORMATTING
+        // ==========================================
+        const UI_TEXT = {
+            ar: {
+                announcement: 'توصيل سريع وآمن لجميع المحافظات السورية • الدفع عند الاستلام • هدية مجانية للطلبات فوق 500,000 ل.س',
+                tagline: 'جمالكِ يبدأ من هنا',
+                searchPlaceholder: 'ابحثي عن سيروم، عطر، أحمر شفاه...',
+                cartBtn: 'السلة',
+                heroBadge: 'منتجات أصلية 100% مختارة بعناية',
+                heroTitle: 'إشراقة أنوثتكِ تبدأ مع <span class="text-champagne">عنابي</span>',
+                heroDesc: 'وجهتكِ الأولى لمستحضرات التجميل، العناية بالبشرة والشعر، والعطور الفاخرة في سوريا. تسوّقي بسهولة مع خدمة التوصيل السريع لجميع المحافظات والدفع عند الاستلام.',
+                heroCta: 'تصفّحي العروض الآن',
+                heroGiftBtn: 'مجموعات الهدايا',
+                trust1: 'توصيل لكل المحافظات',
+                trust2: 'الدفع عند الاستلام',
+                trust3: 'طلب سريع عبر واتساب',
+                heroCardText: 'خصومات موسمية تصل إلى 20% على مجموعات العناية بالبشرة والعطور الفرنسية الفاخرة',
+                heroCardBadge: 'ضمان الجودة والأصالة',
+                catalogTitle: 'تشكيلة عنابي المختارة',
+                catalogSubtitle: 'اختاري ما يناسب جمالكِ وأضيفيه إلى السلة بخطوة واحدة',
+                detailsBtn: 'التفاصيل',
+                addBtn: 'أضف للسلة',
+                emptyTitle: 'لم نجد منتجات مطابقة',
+                emptyDesc: 'جرّبي البحث بكلمة أخرى أو تصفحي جميع الأقسام',
+                resetBtn: 'عرض كل المنتجات',
+                cartDrawerTitle: 'سلة التسوق',
+                cartEmpty: 'سلتكِ فارغة حالياً',
+                cartEmptySub: 'ابدئي بإضافة منتجاتكِ المفضلة من المتجر',
+                govLabel: 'اختاري المحافظة لحساب التوصيل:',
+                subtotalLabel: 'المجموع الفرعي:',
+                shippingLabel: 'أجور التوصيل:',
+                totalLabel: 'المجموع النهائي:',
+                whatsappBtnText: 'إتمام الطلب عبر واتساب',
+                usageLabel: 'طريقة الاستخدام:',
+                ingLabel: 'أبرز المكونات:',
+                adminBtnText: 'إدارة المنتجات (للمالك)',
+                footerDesc: 'متجركِ الموثوق لمستحضرات التجميل والعناية الأصلية في سوريا. نصل إلى باب منزلكِ في كافة المحافظات بسرعة وأمان.',
+                footerDeliveryTitle: 'التوصيل والدفع داخل سوريا',
+                footerD1: 'دمشق وريف دمشق خلال 24 ساعة',
+                footerD2: 'حلب، حمص، حماة، اللاذقية، طرطوس وباقي المحافظات خلال 2-3 أيام',
+                footerD3: 'الدفع نقداً عند الاستلام (بالليرة السورية أو ما يعادلها)',
+                footerContactTitle: 'تواصل معنا',
+                copyright: '© 2026 متجر عنابي | ENABI — جميع الحقوق محفوظة.',
+                localNote: 'البيانات والإضافات الخاصة بكِ محفوظة محلياً بأمان في متصفحكِ.'
+            },
+            en: {
+                announcement: 'Fast delivery to all Syrian governorates • Cash on delivery • Free gift on orders over 500,000 SYP',
+                tagline: 'Your beauty starts here',
+                searchPlaceholder: 'Search serum, perfume, lipstick...',
+                cartBtn: 'Cart',
+                heroBadge: '100% Authentic & Curated Beauty',
+                heroTitle: 'Your Radiant Glow Starts With <span class="text-champagne">ENABI</span>',
+                heroDesc: 'Your premier destination for cosmetics, skincare, haircare, and luxury perfumes in Syria. Shop effortlessly with cash on delivery across all governorates.',
+                heroCta: 'Shop Collection',
+                heroGiftBtn: 'Gift Sets',
+                trust1: 'Syria-wide Delivery',
+                trust2: 'Cash on Delivery',
+                trust3: 'Fast WhatsApp Order',
+                heroCardText: 'Seasonal offers up to 20% off on curated skincare bundles and luxury fragrances',
+                heroCardBadge: 'Guaranteed Authenticity',
+                catalogTitle: 'Enabi Curated Collection',
+                catalogSubtitle: 'Pick your beauty favorites and add them to your bag in one click',
+                detailsBtn: 'Details',
+                addBtn: 'Add to Bag',
+                emptyTitle: 'No matching products found',
+                emptyDesc: 'Try searching for another keyword or browse all categories',
+                resetBtn: 'Show All Products',
+                cartDrawerTitle: 'Shopping Bag',
+                cartEmpty: 'Your bag is currently empty',
+                cartEmptySub: 'Start adding your favorite beauty essentials',
+                govLabel: 'Select governorate for delivery fee:',
+                subtotalLabel: 'Subtotal:',
+                shippingLabel: 'Delivery Fee:',
+                totalLabel: 'Grand Total:',
+                whatsappBtnText: 'Order via WhatsApp',
+                usageLabel: 'How to use:',
+                ingLabel: 'Key Ingredients:',
+                adminBtnText: 'Manage Products (Owner)',
+                footerDesc: 'Your trusted store for authentic cosmetics and skincare in Syria. Fast & safe delivery right to your doorstep.',
+                footerDeliveryTitle: 'Delivery & Payment in Syria',
+                footerD1: 'Damascus & Rif Dimashq within 24 hours',
+                footerD2: 'Aleppo, Homs, Hama, Latakia, Tartus & more in 2-3 days',
+                footerD3: 'Cash on delivery (SYP or equivalent)',
+                footerContactTitle: 'Contact Us',
+                copyright: '© 2026 ENABI Cosmetics — All Rights Reserved.',
+                localNote: 'Your custom store data is safely stored locally in your browser.'
+            }
+        };
+
+        function formatPrice(sypAmount) {
+            if (currentCurrency === 'SYP') {
+                return Number(sypAmount).toLocaleString('en-US') + (currentLang === 'ar' ? ' ل.س' : ' SYP');
+            } else {
+                const usd = sypAmount / (settings.usdRate || 14000);
+                return '$' + usd.toFixed(2);
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-anim bg-enabi text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 border border-rosegold/40';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-rosegold-light"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // ==========================================
+        // 3. RENDER FUNCTIONS
+        // ==========================================
+        function renderCategories() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat.id;
+                const name = currentLang === 'ar' ? cat.nameAr : cat.nameEn;
+                return `
+                    <button onclick="filterCategory('${cat.id}')"
+                        class="shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition-all flex items-center gap-2 border backdrop-blur-md
+                        ${isActive 
+                            ? 'bg-rosegold text-enabi-dark border-rosegold-light shadow-lg shadow-black/30' 
+                            : 'bg-[#2A0812]/60 text-white border-rosegold-light/30 hover:bg-white/20'}">
+                        <i class="fa-solid ${cat.icon} ${isActive ? 'text-enabi-dark' : 'text-rosegold-light'}"></i>
+                        <span>${name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countDisplay = document.getElementById('productCountDisplay');
+            const t = UI_TEXT[currentLang];
+
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === 'all' || p.cat === activeCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = !q ||
+                    p.nameAr.toLowerCase().includes(q) ||
+                    p.nameEn.toLowerCase().includes(q) ||
+                    p.metaAr.toLowerCase().includes(q) ||
+                    p.descAr.toLowerCase().includes(q);
+                return matchesCat && matchesSearch;
+            });
+
+            countDisplay.textContent = currentLang === 'ar'
+                ? `عرض ${filtered.length} منتجاً`
+                : `Showing ${filtered.length} products`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => {
+                const name = currentLang === 'ar' ? p.nameAr : p.nameEn;
+                const meta = currentLang === 'ar' ? p.metaAr : p.metaEn;
+                const badge = currentLang === 'ar' ? p.badgeAr : p.badgeEn;
+                return `
+                    <div class="glass-card text-[#2D1B22] rounded-3xl border border-rosegold-light/35 overflow-hidden card-hover flex flex-col justify-between shadow-lg">
+                        <div>
+                            <!-- Product Visual Area -->
+                            <div class="relative h-48 bg-gradient-to-br ${p.gradient} flex items-center justify-center p-6 cursor-pointer" onclick="openProductModal(${p.id})">
+                                <span class="absolute top-3 start-3 bg-white/90 backdrop-blur-sm text-enabi text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                                    ${badge}
+                                </span>
+                                <div class="w-20 h-20 rounded-2xl bg-white/30 backdrop-blur-sm flex items-center justify-center shadow-inner">
+                                    <i class="fa-solid ${p.icon} text-4xl ${p.iconColor}"></i>
+                                </div>
+                            </div>
+
+                            <!-- Product Info -->
+                            <div class="p-5">
+                                <h3 class="font-bold text-enabi text-base leading-snug line-clamp-2 cursor-pointer hover:text-enabi-light transition-colors" onclick="openProductModal(${p.id})">
+                                    ${name}
+                                </h3>
+                                <p class="text-xs text-rosegold-dark font-medium mt-1.5">${meta}</p>
+                            </div>
+                        </div>
+
+                        <!-- Price & Actions -->
+                        <div class="px-5 pb-5 pt-2 flex flex-col gap-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-extrabold text-enabi">${formatPrice(p.priceSYP)}</span>
+                                <button onclick="openProductModal(${p.id})" class="text-xs font-bold text-gray-500 hover:text-enabi underline underline-offset-4 transition-colors">
+                                    ${t.detailsBtn}
+                                </button>
+                            </div>
+                            <button onclick="addToCart(${p.id})"
+                                class="w-full bg-blush hover:bg-enabi text-enabi hover:text-white font-bold text-sm py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>${t.addBtn}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderGovernorates() {
+            const select = document.getElementById('govSelect');
+            const currentVal = select.value || 'damascus';
+            select.innerHTML = GOVERNORATES.map(g => {
+                const name = currentLang === 'ar' ? g.nameAr : g.nameEn;
+                return `<option value="${g.id}" ${g.id === currentVal ? 'selected' : ''}>${name} (+${formatPrice(g.fee)})</option>`;
+            }).join('');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const countBadge = document.getElementById('cartCount');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            const shippingEl = document.getElementById('cartShipping');
+            const totalEl = document.getElementById('cartTotal');
+            const t = UI_TEXT[currentLang];
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            countBadge.textContent = totalQty;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-blush flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-bag-shopping text-2xl text-rosegold"></i>
+                        </div>
+                        <p class="font-bold text-enabi">${t.cartEmpty}</p>
+                        <p class="text-xs text-gray-500 mt-1">${t.cartEmptySub}</p>
+                    </div>
+                `;
+                subtotalEl.textContent = formatPrice(0);
+                shippingEl.textContent = formatPrice(0);
+                totalEl.textContent = formatPrice(0);
+                return;
+            }
+
+            let subtotalSYP = 0;
+            container.innerHTML = cart.map(item => {
+                const p = products.find(prod => prod.id === item.id);
+                if (!p) return '';
+                const name = currentLang === 'ar' ? p.nameAr : p.nameEn;
+                subtotalSYP += p.priceSYP * item.qty;
+                return `
+                    <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-blush-dark/70 shadow-sm">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${p.gradient} flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${p.icon} text-xl ${p.iconColor}"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-enabi truncate">${name}</h4>
+                            <p class="text-xs text-rosegold-dark font-bold mt-0.5">${formatPrice(p.priceSYP)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQty(${p.id}, -1)" class="w-6 h-6 rounded-lg bg-blush hover:bg-blush-dark text-enabi font-bold text-xs flex items-center justify-center">-</button>
+                                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                                <button onclick="updateQty(${p.id}, 1)" class="w-6 h-6 rounded-lg bg-blush hover:bg-blush-dark text-enabi font-bold text-xs flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${p.id})" class="text-gray-400 hover:text-red-500 p-1.5 transition-colors">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const govId = document.getElementById('govSelect').value || 'damascus';
+            const gov = GOVERNORATES.find(g => g.id === govId) || GOVERNORATES[0];
+            const shippingSYP = subtotalSYP >= 500000 ? 0 : gov.fee;
+            const totalSYP = subtotalSYP + shippingSYP;
+
+            subtotalEl.textContent = formatPrice(subtotalSYP);
+            shippingEl.textContent = shippingSYP === 0
+                ? (currentLang === 'ar' ? 'مجاني 🎉' : 'FREE 🎉')
+                : formatPrice(shippingSYP);
+            totalEl.textContent = formatPrice(totalSYP);
+        }
+
+        // ==========================================
+        // 4. INTERACTIONS
+        // ==========================================
+        function filterCategory(catId) {
+            activeCategory = catId;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            document.getElementById('searchInput').value = val;
+            document.getElementById('mobileSearchInput').value = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = 'all';
+            handleSearch('');
+            renderCategories();
+        }
+
+        function toggleCurrency() {
+            currentCurrency = currentCurrency === 'SYP' ? 'USD' : 'SYP';
+            document.getElementById('currencyLabel').textContent = currentCurrency === 'SYP' ? (currentLang === 'ar' ? 'ل.س' : 'SYP') : 'USD $';
+            renderProducts();
+            renderGovernorates();
+            renderCart();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const root = document.getElementById('htmlRoot');
+            root.setAttribute('lang', currentLang);
+            root.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+            const t = UI_TEXT[currentLang];
+            document.getElementById('announcementText').innerHTML = `<i class="fa-solid fa-sparkles text-rosegold-light mx-1"></i> ${t.announcement}`;
+            document.getElementById('brandTagline').textContent = t.tagline;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('mobileSearchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('cartBtnText').textContent = t.cartBtn;
+            document.getElementById('heroBadge').textContent = t.heroBadge;
+            document.getElementById('heroTitle').innerHTML = t.heroTitle;
+            document.getElementById('heroDesc').textContent = t.heroDesc;
+            document.getElementById('heroCta').textContent = t.heroCta;
+            document.getElementById('heroGiftBtn').textContent = t.heroGiftBtn;
+            document.getElementById('trust1').textContent = t.trust1;
+            document.getElementById('trust2').textContent = t.trust2;
+            document.getElementById('trust3').textContent = t.trust3;
+            document.getElementById('heroCardText').textContent = t.heroCardText;
+            document.getElementById('heroCardBadge').textContent = t.heroCardBadge;
+            document.getElementById('catalogTitle').textContent = t.catalogTitle;
+            document.getElementById('catalogSubtitle').textContent = t.catalogSubtitle;
+            document.getElementById('emptyTitle').textContent = t.emptyTitle;
+            document.getElementById('emptyDesc').textContent = t.emptyDesc;
+            document.getElementById('resetBtn').textContent = t.resetBtn;
+            document.getElementById('cartDrawerTitle').textContent = t.cartDrawerTitle;
+            document.getElementById('govLabel').textContent = t.govLabel;
+            document.getElementById('subtotalLabel').textContent = t.subtotalLabel;
+            document.getElementById('shippingLabel').textContent = t.shippingLabel;
+            document.getElementById('totalLabel').textContent = t.totalLabel;
+            document.getElementById('whatsappBtnText').textContent = t.whatsappBtnText;
+            document.getElementById('modalUsageLabel').textContent = t.usageLabel;
+            document.getElementById('modalIngLabel').textContent = t.ingLabel;
+            document.getElementById('adminBtnText').textContent = t.adminBtnText;
+            document.getElementById('footerDesc').textContent = t.footerDesc;
+            document.getElementById('footerDeliveryTitle').textContent = t.footerDeliveryTitle;
+            document.getElementById('footerD1').textContent = t.footerD1;
+            document.getElementById('footerD2').textContent = t.footerD2;
+            document.getElementById('footerD3').textContent = t.footerD3;
+            document.getElementById('footerContactTitle').textContent = t.footerContactTitle;
+            document.getElementById('copyrightText').textContent = t.copyright;
+            document.getElementById('localNote').textContent = t.localNote;
+            document.getElementById('currencyLabel').textContent = currentCurrency === 'SYP' ? (currentLang === 'ar' ? 'ل.س' : 'SYP') : 'USD $';
+
+            renderCategories();
+            renderProducts();
+            renderGovernorates();
+            renderCart();
+        }
+
+        function addToCart(productId) {
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: productId, qty: 1 });
+            }
+            localStorage.setItem('enabi_cart', JSON.stringify(cart));
+            renderCart();
+            showToast(currentLang === 'ar' ? 'تمت إضافة المنتج إلى السلة بنجاح' : 'Added to shopping bag');
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            localStorage.setItem('enabi_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            localStorage.setItem('enabi_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function openCart() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            overlay.classList.remove('hidden');
+            drawer.classList.remove('translate-x-full', 'rtl:-translate-x-full');
+        }
+
+        function closeCart() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            overlay.classList.add('hidden');
+            drawer.classList.add('translate-x-full', 'rtl:-translate-x-full');
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast(currentLang === 'ar' ? 'السلة فارغة، أضيفي منتجاً أولاً' : 'Your cart is empty');
+                return;
+            }
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const govId = document.getElementById('govSelect').value;
+            const gov = GOVERNORATES.find(g => g.id === govId) || GOVERNORATES[0];
+
+            let msg = `مرحباً متجر عنابي | ENABI 🌹\nأود تأكيد الطلب التالي:\n\n`;
+            let subtotalSYP = 0;
+
+            cart.forEach((item, idx) => {
+                const p = products.find(prod => prod.id === item.id);
+                if (!p) return;
+                const lineTotal = p.priceSYP * item.qty;
+                subtotalSYP += lineTotal;
+                msg += `${idx + 1}. ${p.nameAr} × ${item.qty} = ${formatPrice(lineTotal)}\n`;
+            });
+
+            const shippingSYP = subtotalSYP >= 500000 ? 0 : gov.fee;
+            const totalSYP = subtotalSYP + shippingSYP;
+
+            msg += `\n--------------------\n`;
+            msg += `المجموع الفرعي: ${formatPrice(subtotalSYP)}\n`;
+            msg += `المحافظة: ${gov.nameAr}\n`;
+            msg += `أجور التوصيل: ${shippingSYP === 0 ? 'مجاني' : formatPrice(shippingSYP)}\n`;
+            msg += `المجموع النهائي: ${formatPrice(totalSYP)}\n`;
+            msg += `--------------------\n`;
+            if (name) msg += `الاسم: ${name}\n`;
+            if (phone) msg += `الهاتف: ${phone}\n`;
+            if (address) msg += `العنوان: ${address}\n`;
+
+            const url = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        // Product Details Modal
+        function openProductModal(id) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+            const modal = document.getElementById('productModal');
+            document.getElementById('modalVisual').className = `p-8 flex flex-col items-center justify-center relative min-h-[220px] bg-gradient-to-br ${p.gradient}`;
+            document.getElementById('modalVisual').innerHTML = `
+                <div class="w-28 h-28 rounded-3xl bg-white/30 backdrop-blur-sm flex items-center justify-center shadow-inner">
+                    <i class="fa-solid ${p.icon} text-6xl ${p.iconColor}"></i>
+                </div>
+            `;
+            document.getElementById('modalBadge').textContent = currentLang === 'ar' ? p.badgeAr : p.badgeEn;
+            document.getElementById('modalTitle').textContent = currentLang === 'ar' ? p.nameAr : p.nameEn;
+            document.getElementById('modalMeta').textContent = currentLang === 'ar' ? p.metaAr : p.metaEn;
+            document.getElementById('modalPrice').textContent = formatPrice(p.priceSYP);
+            document.getElementById('modalDesc').textContent = currentLang === 'ar' ? p.descAr : p.descEn;
+            document.getElementById('modalUsage').textContent = currentLang === 'ar' ? p.usageAr : p.usageEn;
+            document.getElementById('modalIng').textContent = currentLang === 'ar' ? p.ingAr : p.ingEn;
+            document.getElementById('modalAddText').textContent = UI_TEXT[currentLang].addBtn;
+            document.getElementById('modalAddBtn').onclick = () => { addToCart(p.id); closeProductModal(); };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 5. OWNER ADMIN PANEL (LOCAL STORAGE)
+        // ==========================================
+        function openAdminModal() {
+            document.getElementById('adminWhatsapp').value = settings.whatsapp;
+            document.getElementById('adminRate').value = settings.usdRate;
+            renderAdminList();
+            const modal = document.getElementById('adminModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveStoreSettings() {
+            const wa = document.getElementById('adminWhatsapp').value.trim().replace(/\D/g, '');
+            const rate = Number(document.getElementById('adminRate').value) || 14000;
+            if (wa) settings.whatsapp = wa;
+            settings.usdRate = rate;
+            localStorage.setItem('enabi_settings', JSON.stringify(settings));
+            renderProducts();
+            renderCart();
+            showToast('تم حفظ إعدادات المتجر بنجاح');
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('newProdName').value.trim();
+            const price = Number(document.getElementById('newProdPrice').value);
+            const cat = document.getElementById('newProdCat').value;
+            const meta = document.getElementById('newProdMeta').value.trim() || 'حجم قياسي';
+            const desc = document.getElementById('newProdDesc').value.trim() || 'منتج تجميلي أصلي ومختار بعناية من متجر عنابي.';
+
+            if (!name || !price) {
+                showToast('يرجى إدخال اسم المنتج والسعر');
+                return;
+            }
+
+            const newProd = {
+                id: Date.now(),
+                cat,
+                badgeAr: 'جديد',
+                badgeEn: 'New',
+                nameAr: name,
+                nameEn: name,
+                metaAr: meta,
+                metaEn: meta,
+                priceSYP: price,
+                descAr: desc,
+                descEn: desc,
+                usageAr: 'يُستخدم حسب الإرشادات الموضحة على العبوة.',
+                usageEn: 'Use as directed on the package.',
+                ingAr: 'مكونات طبيعية وآمنة.',
+                ingEn: 'Natural & safe ingredients.',
+                icon: 'fa-sparkles',
+                gradient: 'from-[#F9ECF0] to-[#EAD1DA]',
+                iconColor: 'text-[#6D1A36]'
+            };
+
+            products.unshift(newProd);
+            localStorage.setItem('enabi_products', JSON.stringify(products));
+            document.getElementById('newProdName').value = '';
+            document.getElementById('newProdPrice').value = '';
+            document.getElementById('newProdMeta').value = '';
+            document.getElementById('newProdDesc').value = '';
+            renderProducts();
+            renderAdminList();
+            showToast('تمت إضافة المنتج الجديد بنجاح');
+        }
+
+        function updateProductPrice(id, newPrice) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+            p.priceSYP = Number(newPrice) || p.priceSYP;
+            localStorage.setItem('enabi_products', JSON.stringify(products));
+            renderProducts();
+            renderCart();
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(prod => prod.id !== id);
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('enabi_products', JSON.stringify(products));
+            localStorage.setItem('enabi_cart', JSON.stringify(cart));
+            renderProducts();
+            renderCart();
+            renderAdminList();
+            showToast('تم حذف المنتج');
+        }
+
+        function resetDemoData() {
+            products = [...DEFAULT_PRODUCTS];
+            localStorage.setItem('enabi_products', JSON.stringify(products));
+            renderProducts();
+            renderAdminList();
+            showToast('تمت استعادة المنتجات الافتراضية');
+        }
+
+        function renderAdminList() {
+            const container = document.getElementById('adminProductsList');
+            container.innerHTML = products.map(p => `
+                <div class="flex items-center justify-between gap-2 bg-ivory p-2.5 rounded-xl border border-blush-dark">
+                    <span class="text-xs font-bold text-enabi truncate flex-1">${p.nameAr}</span>
+                    <input type="number" value="${p.priceSYP}" onchange="updateProductPrice(${p.id}, this.value)"
+                        class="w-28 bg-white border border-blush-dark rounded-lg py-1 px-2 text-xs font-bold text-center">
+                    <span class="text-[11px] text-gray-500">ل.س</span>
+                    <button onclick="deleteProduct(${p.id})" class="text-red-500 hover:bg-red-50 p-1.5 rounded-lg transition-colors" title="حذف">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Custom Background Management (localStorage)
+        function applyCustomBg(dataUrl) {
+            if (!dataUrl) return;
+            document.body.style.backgroundImage = `linear-gradient(180deg, rgba(42, 8, 18, 0.28) 0%, rgba(42, 8, 18, 0.42) 55%, rgba(28, 5, 12, 0.65) 100%), url('${dataUrl}')`;
+            const heroBg = document.getElementById('heroBgImage');
+            const showcaseImg = document.getElementById('heroShowcaseImg');
+            if (heroBg) {
+                heroBg.src = dataUrl;
+                heroBg.style.display = 'block';
+            }
+            if (showcaseImg) {
+                showcaseImg.src = dataUrl;
+            }
+        }
+
+        function handleBgUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                try {
+                    localStorage.setItem('enabi_custom_bg', dataUrl);
+                } catch (err) {
+                    showToast('تم تطبيق الصورة مؤقتاً (حجمها كبير للحفظ المحلي)');
+                }
+                applyCustomBg(dataUrl);
+                showToast('تم تحديث خلفية المتجر بنجاح');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetBgImage() {
+            localStorage.removeItem('enabi_custom_bg');
+            const defaultPath = './Gemini_Generated_Image_4c583a0598307b03.jpeg';
+            applyCustomBg(defaultPath);
+            showToast('تمت استعادة الخلفية الافتراضية');
+        }
+
+        // Initialize App
+        window.onload = () => {
+            const savedBg = localStorage.getItem('enabi_custom_bg');
+            if (savedBg) {
+                applyCustomBg(savedBg);
+            }
+            renderCategories();
+            renderProducts();
+            renderGovernorates();
+            renderCart();
+        };
+    </script>
+</body>
+</html>
