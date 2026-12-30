@@ -47,7 +47,7 @@
         body {
             background-color: #FFF6F9;
             background-image:
-                linear-gradient(180deg, rgba(255, 244, 248, 0.97) 0%, rgba(255, 255, 255, 0.94) 55%, rgba(253, 232, 240, 0.95) 100%),
+                linear-gradient(180deg, rgba(255, 244, 248, 0.97) 0%, rgba(255, 255, 255, 0.95) 55%, rgba(253, 232, 240, 0.96) 100%),
                 url('./pink-cosmetics-hero.jpeg');
             background-size: cover;
             background-position: center center;
@@ -61,11 +61,11 @@
         ::-webkit-scrollbar-track { background: #FFF0F5; }
         ::-webkit-scrollbar-thumb { background: #E57A9E; border-radius: 10px; }
         .glass-header {
-            background: rgba(255, 255, 255, 0.88);
+            background: #FFFFFF;
             backdrop-filter: blur(12px);
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.98);
+            background: #FFFFFF;
             border: 1px solid #F7D3E1;
         }
         .card-hover { transition: all 0.3s ease; }
@@ -80,6 +80,10 @@
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+        header, footer, .glass-header, .glass-card, #productsSection .bg-white, #cartDrawer, #productModal > div, #adminModal > div {
+            background-color: #ffffff !important;
+            opacity: 1 !important;
         }
     </style>
 </head>
@@ -149,7 +153,7 @@
 
     <!-- Hero Section -->
     <section class="pink-hero border-b border-blush-dark overflow-hidden relative">
-        <img id="heroBgImage" src="./pink-cosmetics-hero.jpg" alt="خلفية مستحضرات عنابي الزهرية"
+        <img id="heroBgImage" src="./pink-cosmetics-hero.jpeg" alt="خلفية مستحضرات عنابي الزهرية"
              class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
              onerror="this.style.display='none'">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
@@ -181,7 +185,7 @@
                 <div class="lg:col-span-5 flex justify-center">
                     <div class="bg-white rounded-[2.2rem] p-4 shadow-xl border border-blush-dark max-w-sm w-full">
                         <div class="rounded-[1.6rem] overflow-hidden aspect-[4/3] bg-blush flex items-center justify-center">
-                            <img id="heroShowcaseImg" src="./pink-cosmetics-hero.jpg" alt="مجموعة عنابي الزهرية"
+                            <img id="heroShowcaseImg" src="./pink-cosmetics-hero.jpeg" alt="مجموعة عنابي الزهرية"
                                  class="w-full h-full object-cover"
                                  onerror="this.parentElement.innerHTML='<i class=\'fa-solid fa-wand-magic-sparkles text-6xl text-enabi\'></i>'">
                         </div>
@@ -260,7 +264,7 @@
             <div class="text-sm space-y-1 pt-1">
                 <div class="flex justify-between"><span>المجموع الفرعي:</span><span id="cartSubtotal" class="font-bold">0 ل.س</span></div>
                 <div class="flex justify-between"><span>التوصيل:</span><span id="cartShipping" class="font-bold">0 ل.س</span></div>
-                <div class="flex justify-between text-enabi-dark font-extrabold text-base"><span>الإجمالي:</span><span id="cartTotal">0 ل.س</span></div>
+                <div class="flex justify-between text-enabi-dark font-extrabold text-base"><span>الإجمالي:</span><span id="cartTotal" class="font-bold">0 ل.س</span></div>
             </div>
             <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
                 <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -298,7 +302,6 @@
             </div>
 
             <div class="overflow-y-auto p-6 space-y-6">
-                <!-- Store Settings -->
                 <div class="bg-blush/50 rounded-2xl p-4 border border-blush-dark space-y-3">
                     <h4 class="font-bold text-enabi-dark text-sm">إعدادات المتجر والخلفية</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -320,7 +323,6 @@
                     </div>
                 </div>
 
-                <!-- Add Product -->
                 <div class="bg-blush/30 rounded-2xl p-4 border border-blush-dark space-y-3">
                     <h4 class="font-bold text-enabi-dark text-sm">إضافة منتج جديد مع صورة</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -339,7 +341,6 @@
                     <button onclick="addNewProduct()" class="bg-enabi-dark text-white text-xs font-bold px-5 py-2.5 rounded-xl">إضافة للمتجر</button>
                 </div>
 
-                <!-- Edit Existing Products -->
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <h4 class="font-bold text-enabi-dark text-sm">تعديل الأسعار، الصور، وعداد المبيعات</h4>
@@ -391,6 +392,8 @@
 
         function saveProducts() { localStorage.setItem('enabi_products_v2', JSON.stringify(products)); }
         function saveCart() { localStorage.setItem('enabi_cart_v2', JSON.stringify(cart)); }
+        function saveSettings() { localStorage.setItem('enabi_settings_v2', JSON.stringify(settings)); }
+
         function formatPrice(syp) {
             return currentCurrency === 'SYP'
                 ? Number(syp).toLocaleString('en-US') + (currentLang === 'ar' ? ' ل.س' : ' SYP')
@@ -469,80 +472,149 @@
         }
 
         function renderGovernorates() {
-            document.getElementById('govSelect').innerHTML = GOVERNORATES.map(g =>
-                `<option value="${g.id}">${g.nameAr} (+${formatPrice(g.fee)})</option>`
+            const govSelect = document.getElementById('govSelect');
+            const currentVal = govSelect.value || GOVERNORATES[0].id;
+            govSelect.innerHTML = GOVERNORATES.map(g =>
+                `<option value="${g.id}">${currentLang === 'ar' ? g.nameAr : g.nameEn} (+${formatPrice(g.fee)})</option>`
             ).join('');
+            govSelect.value = currentVal;
         }
 
-        function renderCart() {
-            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-            document.getElementById('cartCount').textContent = totalQty;
-            let subtotal = 0;
+        function filterCategory(cat) { activeCategory = cat; renderCategories(); renderProducts(); }
+        function handleSearch(val) { searchQuery = val; renderProducts(); }
+        function resetFilters() { activeCategory = 'all'; searchQuery = ''; renderCategories(); renderProducts(); }
 
-            document.getElementById('cartItemsContainer').innerHTML = cart.length === 0
-                ? '<p class="text-center text-gray-500 py-10 text-sm">السلة فارغة حالياً</p>'
-                : cart.map(item => {
-                    const p = products.find(x => x.id === item.id);
-                    if (!p) return '';
-                    subtotal += p.priceSYP * item.qty;
-                    return `
-                        <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-blush-dark">
-                            <img src="${p.image || ''}" class="w-12 h-12 rounded-xl object-cover bg-blush" onerror="this.style.display='none'">
-                            <div class="flex-1 min-w-0">
-                                <div class="text-sm font-bold text-enabi-dark truncate">${p.nameAr}</div>
-                                <div class="text-xs text-rosegold-dark font-bold">${formatPrice(p.priceSYP)} × ${item.qty}</div>
-                            </div>
-                            <button onclick="removeFromCart(${p.id})" class="text-red-500 text-sm px-2"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    `;
-                }).join('');
+        function toggleCurrency() {
+            currentCurrency = currentCurrency === 'SYP' ? 'USD' : 'SYP';
+            document.getElementById('currencyLabel').textContent = currentCurrency === 'SYP' ? 'ل.س' : 'USD';
+            renderGovernorates();
+            renderProducts();
+            renderCart();
+        }
 
-            const gov = GOVERNORATES.find(g => g.id === document.getElementById('govSelect').value) || GOVERNORATES[0];
-            const shipping = subtotal === 0 || subtotal >= 500000 ? 0 : gov.fee;
-            document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
-            document.getElementById('cartShipping').textContent = shipping === 0 ? 'مجاني' : formatPrice(shipping);
-            document.getElementById('cartTotal').textContent = formatPrice(subtotal + shipping);
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+            renderCategories();
+            renderGovernorates();
+            renderProducts();
+            renderCart();
         }
 
         function addToCart(id) {
-            const ex = cart.find(i => i.id === id);
-            if (ex) ex.qty += 1; else cart.push({ id, qty: 1 });
-            saveCart(); renderCart(); showToast('تمت الإضافة إلى السلة');
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ id, qty: 1 });
+            saveCart();
+            updateCartBadge();
+            showToast(currentLang === 'ar' ? 'تمت إضافة المنتج للسلة' : 'Added to cart');
         }
-        function removeFromCart(id) { cart = cart.filter(i => i.id !== id); saveCart(); renderCart(); }
-        function openCart() { document.getElementById('cartOverlay').classList.remove('hidden'); document.getElementById('cartDrawer').classList.remove('translate-x-full', 'rtl:-translate-x-full'); }
-        function closeCart() { document.getElementById('cartOverlay').classList.add('hidden'); document.getElementById('cartDrawer').classList.add('translate-x-full', 'rtl:-translate-x-full'); }
-        function filterCategory(c) { activeCategory = c; renderCategories(); renderProducts(); }
-        function handleSearch(v) { searchQuery = v; renderProducts(); }
-        function resetFilters() { activeCategory = 'all'; searchQuery = ''; renderCategories(); renderProducts(); }
-        function toggleCurrency() { currentCurrency = currentCurrency === 'SYP' ? 'USD' : 'SYP'; document.getElementById('currencyLabel').textContent = currentCurrency === 'SYP' ? 'ل.س' : 'USD $'; renderProducts(); renderGovernorates(); renderCart(); }
-        function toggleLanguage() { currentLang = currentLang === 'ar' ? 'en' : 'ar'; document.getElementById('htmlRoot').setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr'); renderCategories(); renderProducts(); renderCart(); }
+
+        function updateCartBadge() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cartCount').textContent = totalQty;
+        }
+
+        function openCart() {
+            renderGovernorates();
+            renderCart();
+            document.getElementById('cartOverlay').classList.remove('hidden');
+            document.getElementById('cartDrawer').classList.remove('translate-x-full', 'rtl:-translate-x-full');
+        }
+
+        function closeCart() {
+            document.getElementById('cartOverlay').classList.add('hidden');
+            document.getElementById('cartDrawer').classList.add('translate-x-full', 'rtl:-translate-x-full');
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            saveCart();
+            updateCartBadge();
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            if (!cart.length) {
+                container.innerHTML = `<div class="text-center text-sm text-gray-500 py-10">السلة فارغة حالياً</div>`;
+                document.getElementById('cartSubtotal').textContent = formatPrice(0);
+                document.getElementById('cartShipping').textContent = formatPrice(0);
+                document.getElementById('cartTotal').textContent = formatPrice(0);
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                const p = products.find(pr => pr.id === item.id);
+                if (!p) return '';
+                subtotal += p.priceSYP * item.qty;
+                return `
+                    <div class="flex items-center gap-3 bg-white border border-blush-dark rounded-2xl p-3">
+                        <img src="${p.image || ''}" alt="${p.nameAr}" class="w-14 h-14 object-contain rounded-xl bg-blush/40 p-1" onerror="this.style.display='none'">
+                        <div class="flex-1 min-w-0">
+                            <div class="text-sm font-bold text-enabi-dark truncate">${p.nameAr}</div>
+                            <div class="text-xs text-rosegold-dark">${formatPrice(p.priceSYP)}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="changeQty(${p.id}, -1)" class="w-7 h-7 rounded-full bg-blush text-enabi-dark font-bold">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${p.id}, 1)" class="w-7 h-7 rounded-full bg-enabi text-white font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const gov = GOVERNORATES.find(g => g.id === document.getElementById('govSelect').value) || GOVERNORATES[0];
+            const shipping = subtotal >= 500000 ? 0 : gov.fee;
+            const total = subtotal + shipping;
+
+            document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+            document.getElementById('cartShipping').textContent = shipping === 0 ? 'مجاني' : formatPrice(shipping);
+            document.getElementById('cartTotal').textContent = formatPrice(total);
+        }
 
         function checkoutWhatsApp() {
             if (!cart.length) return showToast('السلة فارغة');
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
             const gov = GOVERNORATES.find(g => g.id === document.getElementById('govSelect').value) || GOVERNORATES[0];
-            let msg = 'مرحباً متجر عنابي | ENABI 🌷\nطلبي:\n';
-            let subtotal = 0;
 
+            let lines = ['طلب جديد من متجر عنابي | ENABI:'];
+            let subtotal = 0;
             cart.forEach(item => {
-                const p = products.find(x => x.id === item.id);
+                const p = products.find(pr => pr.id === item.id);
                 if (!p) return;
-                p.soldCount = (Number(p.soldCount) || 50) + item.qty;
+                p.soldCount = Math.max(50, Number(p.soldCount) || 50) + item.qty;
                 subtotal += p.priceSYP * item.qty;
-                msg += `- ${p.nameAr} × ${item.qty}\n`;
+                lines.push(`• ${p.nameAr} × ${item.qty} (${formatPrice(p.priceSYP * item.qty)})`);
             });
             saveProducts();
             renderProducts();
 
             const shipping = subtotal >= 500000 ? 0 : gov.fee;
-            msg += `المحافظة: ${gov.nameAr}\nالإجمالي: ${formatPrice(subtotal + shipping)}`;
-            window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+            lines.push(`المحافظة: ${gov.nameAr}`);
+            if (name) lines.push(`الاسم: ${name}`);
+            if (phone) lines.push(`الموبايل: ${phone}`);
+            if (address) lines.push(`العنوان: ${address}`);
+            lines.push(`الإجمالي: ${formatPrice(subtotal + shipping)}`);
+
+            const phoneNum = (settings.whatsapp || '963940908659').replace(/\D/g, '');
+            window.open(`https://wa.me/${phoneNum}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
         }
 
         function openProductModal(id) {
-            const p = products.find(x => x.id === id);
+            const p = products.find(pr => pr.id === id);
             if (!p) return;
-            document.getElementById('modalVisual').innerHTML = `<img src="${p.image || ''}" class="max-h-56 object-contain rounded-2xl" onerror="this.outerHTML='<i class=\'fa-solid fa-sparkles text-6xl text-enabi\'></i>'">`;
+            document.getElementById('modalVisual').innerHTML = `<img src="${p.image || ''}" alt="${p.nameAr}" class="max-h-56 object-contain rounded-2xl" onerror="this.outerHTML='<i class=\'fa-solid fa-sparkles text-6xl text-enabi\'></i>'">`;
             document.getElementById('modalSoldBadge').textContent = getSoldText(p.soldCount);
             document.getElementById('modalTitle').textContent = p.nameAr;
             document.getElementById('modalMeta').textContent = p.metaAr;
@@ -552,128 +624,120 @@
             document.getElementById('productModal').classList.remove('hidden');
             document.getElementById('productModal').classList.add('flex');
         }
-        function closeProductModal() { document.getElementById('productModal').classList.add('hidden'); document.getElementById('productModal').classList.remove('flex'); }
 
-        // Admin Panel
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            document.getElementById('productModal').classList.remove('flex');
+        }
+
         function openAdminModal() {
-            document.getElementById('adminWhatsapp').value = settings.whatsapp;
-            document.getElementById('adminRate').value = settings.usdRate;
-            renderAdminList();
+            document.getElementById('adminWhatsapp').value = settings.whatsapp || '963940908659';
+            document.getElementById('adminRate').value = settings.usdRate || 14000;
+            renderAdminProducts();
             document.getElementById('adminModal').classList.remove('hidden');
             document.getElementById('adminModal').classList.add('flex');
         }
-        function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); document.getElementById('adminModal').classList.remove('flex'); }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+            document.getElementById('adminModal').classList.remove('flex');
+        }
 
         function saveStoreSettings() {
-            const wa = document.getElementById('adminWhatsapp').value.replace(/\D/g, '');
-            if (wa) settings.whatsapp = wa;
+            settings.whatsapp = document.getElementById('adminWhatsapp').value.trim() || '963940908659';
             settings.usdRate = Number(document.getElementById('adminRate').value) || 14000;
-            localStorage.setItem('enabi_settings_v2', JSON.stringify(settings));
+            saveSettings();
             document.getElementById('footerWhatsappDisplay').textContent = settings.whatsapp;
-            renderProducts(); renderCart(); showToast('تم حفظ الإعدادات');
-        }
-
-        function addNewProduct() {
-            const name = document.getElementById('newProdName').value.trim();
-            const price = Number(document.getElementById('newProdPrice').value);
-            if (!name || !price) return showToast('أدخل الاسم والسعر');
-            products.unshift({
-                id: Date.now(),
-                cat: document.getElementById('newProdCat').value,
-                badgeAr: 'جديد', badgeEn: 'New',
-                nameAr: name, nameEn: name,
-                metaAr: 'منتج أصلي', metaEn: 'Authentic',
-                priceSYP: price,
-                soldCount: Number(document.getElementById('newProdSold').value) || 50,
-                image: document.getElementById('newProdImage').value.trim() || './pink-cosmetics-hero.jpg',
-                descAr: 'منتج مختار بعناية من متجر عنابي.', descEn: 'Selected Enabi product.'
-            });
-            saveProducts(); renderProducts(); renderAdminList(); showToast('تمت إضافة المنتج');
-        }
-
-        function updateProductImageFile(id, event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = e => {
-                const p = products.find(x => x.id === id);
-                if (!p) return;
-                p.image = e.target.result;
-                try { saveProducts(); } catch (_) { showToast('تم تطبيق الصورة مؤقتاً'); }
-                renderProducts(); renderAdminList(); showToast('تم تحديث صورة المنتج');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function updateProductImageUrl(id, url) {
-            const p = products.find(x => x.id === id);
-            if (!p) return;
-            p.image = url.trim();
-            saveProducts(); renderProducts();
-        }
-
-        function updateProductSold(id, val) {
-            const p = products.find(x => x.id === id);
-            if (!p) return;
-            p.soldCount = Math.max(50, Number(val) || 50);
-            saveProducts(); renderProducts();
-        }
-
-        function updateProductPrice(id, val) {
-            const p = products.find(x => x.id === id);
-            if (!p) return;
-            p.priceSYP = Number(val) || p.priceSYP;
-            saveProducts(); renderProducts(); renderCart();
+            renderProducts();
+            showToast('تم حفظ الإعدادات');
         }
 
         function handleBgUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = e => {
-                document.body.style.backgroundImage = `linear-gradient(180deg, rgba(255,244,248,0.88), rgba(255,255,255,0.94)), url('${e.target.result}')`;
-                document.getElementById('heroBgImage').src = e.target.result;
-                document.getElementById('heroShowcaseImg').src = e.target.result;
-                try { localStorage.setItem('enabi_bg_v2', e.target.result); } catch (_) {}
-                showToast('تم تحديث الخلفية');
+            reader.onload = () => {
+                document.body.style.backgroundImage = `linear-gradient(180deg, rgba(255, 244, 248, 0.96) 0%, rgba(255, 255, 255, 0.94) 55%, rgba(253, 232, 240, 0.95) 100%), url('${reader.result}')`;
+                showToast('تم تحديث الخلفية مؤقتاً في هذا المتصفح');
             };
             reader.readAsDataURL(file);
         }
 
-        function resetDemoData() {
-            products = [...DEFAULT_PRODUCTS];
-            saveProducts(); renderProducts(); renderAdminList(); showToast('تمت الاستعادة');
+        function addNewProduct() {
+            const nameAr = document.getElementById('newProdName').value.trim();
+            const priceSYP = Number(document.getElementById('newProdPrice').value) || 100000;
+            const cat = document.getElementById('newProdCat').value;
+            const image = document.getElementById('newProdImage').value.trim() || './pink-cosmetics-hero.jpeg';
+            const soldCount = Math.max(50, Number(document.getElementById('newProdSold').value) || 50);
+            if (!nameAr) return showToast('أدخلي اسم المنتج');
+
+            products.unshift({
+                id: Date.now(),
+                cat,
+                badgeAr: 'جديد',
+                badgeEn: 'New',
+                nameAr,
+                nameEn: nameAr,
+                metaAr: 'منتج مختار',
+                metaEn: 'Selected',
+                priceSYP,
+                soldCount,
+                image,
+                descAr: 'منتج أصلي من متجر عنابي.',
+                descEn: 'Original ENABI product.'
+            });
+            saveProducts();
+            renderProducts();
+            renderAdminProducts();
+            document.getElementById('newProdName').value = '';
+            document.getElementById('newProdPrice').value = '';
+            document.getElementById('newProdImage').value = '';
+            document.getElementById('newProdSold').value = '';
+            showToast('تمت إضافة المنتج');
         }
 
-        function renderAdminList() {
+        function renderAdminProducts() {
             document.getElementById('adminProductsList').innerHTML = products.map(p => `
-                <div class="bg-blush/40 p-3 rounded-2xl border border-blush-dark space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-enabi-dark truncate">${p.nameAr}</span>
-                        <input type="number" value="${p.priceSYP}" onchange="updateProductPrice(${p.id}, this.value)" class="w-28 bg-white border border-blush-dark rounded-lg px-2 py-1 text-xs font-bold">
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <input type="text" value="${p.image || ''}" onchange="updateProductImageUrl(${p.id}, this.value)" placeholder="رابط/اسم الصورة" class="flex-1 min-w-[160px] bg-white border border-blush-dark rounded-lg px-2 py-1 text-xs">
-                        <label class="cursor-pointer bg-enabi text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">
-                            رفع صورة
-                            <input type="file" accept="image/*" class="hidden" onchange="updateProductImageFile(${p.id}, event)">
-                        </label>
-                        <input type="number" value="${p.soldCount || 50}" onchange="updateProductSold(${p.id}, this.value)" title="عداد المبيعات" class="w-20 bg-white border border-blush-dark rounded-lg px-2 py-1 text-xs font-bold">
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-blush/30 border border-blush-dark rounded-2xl p-3 text-xs">
+                    <div class="sm:col-span-4 font-bold text-enabi-dark truncate">${p.nameAr}</div>
+                    <input type="number" value="${p.priceSYP}" onchange="updateProdField(${p.id}, 'priceSYP', Number(this.value))" class="sm:col-span-2 bg-white border border-blush-dark rounded-lg px-2 py-1.5">
+                    <input type="text" value="${p.image || ''}" onchange="updateProdField(${p.id}, 'image', this.value)" class="sm:col-span-3 bg-white border border-blush-dark rounded-lg px-2 py-1.5">
+                    <input type="number" value="${p.soldCount}" onchange="updateProdField(${p.id}, 'soldCount', Math.max(50, Number(this.value) || 50))" class="sm:col-span-2 bg-white border border-blush-dark rounded-lg px-2 py-1.5">
+                    <button onclick="deleteProduct(${p.id})" class="sm:col-span-1 text-red-600 font-bold hover:underline">حذف</button>
                 </div>
             `).join('');
         }
 
-        window.onload = () => {
-            const bg = localStorage.getItem('enabi_bg_v2');
-            if (bg) {
-                document.body.style.backgroundImage = `linear-gradient(180deg, rgba(255,244,248,0.88), rgba(255,255,255,0.94)), url('${bg}')`;
-                document.getElementById('heroBgImage').src = bg;
-                document.getElementById('heroShowcaseImg').src = bg;
-            }
-            document.getElementById('footerWhatsappDisplay').textContent = settings.whatsapp;
-            renderCategories(); renderProducts(); renderGovernorates(); renderCart();
-        };
+        function updateProdField(id, field, value) {
+            const p = products.find(pr => pr.id === id);
+            if (!p) return;
+            p[field] = value;
+            saveProducts();
+            renderProducts();
+            showToast('تم التحديث');
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(pr => pr.id !== id);
+            saveProducts();
+            renderProducts();
+            renderAdminProducts();
+            showToast('تم حذف المنتج');
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem('enabi_products_v2');
+            products = [...DEFAULT_PRODUCTS];
+            renderProducts();
+            renderAdminProducts();
+            showToast('تمت استعادة المنتجات الافتراضية');
+        }
+
+        document.getElementById('footerWhatsappDisplay').textContent = settings.whatsapp;
+        renderCategories();
+        renderGovernorates();
+        renderProducts();
+        updateCartBadge();
     </script>
 </body>
 </html>
