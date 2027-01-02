@@ -191,7 +191,7 @@
                         </div>
                         <div class="text-center pt-4 pb-2 space-y-1.5">
                             <div class="font-serif text-xl tracking-widest text-enabi-dark">ENABI PINK</div>
-                            <p class="text-xs text-[#6D3B4D]">اختيارات موثوقة ومبيعات تتجاوز +50 طلباً لكل منتج</p>
+                            <p id="heroCardNote" class="text-xs text-[#6D3B4D]">اختيارات موثوقة ومبيعات تتجاوز +50 طلباً لكل منتج</p>
                         </div>
                     </div>
                 </div>
@@ -206,7 +206,21 @@
                 <h2 id="catalogTitle" class="text-2xl sm:text-3xl font-extrabold text-enabi-dark">تشكيلة عنابي المختارة</h2>
                 <p id="catalogSubtitle" class="text-[#6D3B4D] text-sm mt-1">اسحبي يميناً ويساراً للتنقل بين المنتجات</p>
             </div>
-            <div class="text-sm font-bold text-enabi-dark" id="productCountDisplay">عرض 0 منتج</div>
+            <div class="flex items-center gap-3">
+                <div class="text-sm font-bold text-enabi-dark" id="productCountDisplay">عرض 0 منتج</div>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <button type="button" onclick="scrollProducts(-1)" aria-label="السابق"
+                        class="w-9 h-9 rounded-full bg-white border border-blush-dark text-enabi-dark hover:bg-blush flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-chevron-right text-xs rtl:block ltr:hidden"></i>
+                        <i class="fa-solid fa-chevron-left text-xs rtl:hidden ltr:block"></i>
+                    </button>
+                    <button type="button" onclick="scrollProducts(1)" aria-label="التالي"
+                        class="w-9 h-9 rounded-full bg-white border border-blush-dark text-enabi-dark hover:bg-blush flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-chevron-left text-xs rtl:block ltr:hidden"></i>
+                        <i class="fa-solid fa-chevron-right text-xs rtl:hidden ltr:block"></i>
+                    </button>
+                </div>
+            </div>
         </div>
 
         <div class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6" id="categoryTabs"></div>
@@ -417,6 +431,13 @@
             setTimeout(() => t.remove(), 2500);
         }
 
+        function scrollProducts(direction) {
+            const grid = document.getElementById('productsGrid');
+            const step = 320;
+            const factor = currentLang === 'ar' ? -1 : 1;
+            grid.scrollBy({ left: direction * step * factor, behavior: 'smooth' });
+        }
+
         function renderCategories() {
             document.getElementById('categoryTabs').innerHTML = CATEGORIES.map(c => `
                 <button onclick="filterCategory('${c.id}')"
@@ -434,7 +455,9 @@
                 const searchOk = !q || p.nameAr.toLowerCase().includes(q) || p.nameEn.toLowerCase().includes(q);
                 return catOk && searchOk;
             });
-            document.getElementById('productCountDisplay').textContent = `عرض ${filtered.length} منتج`;
+            document.getElementById('productCountDisplay').textContent = currentLang === 'ar'
+                ? `عرض ${filtered.length} منتج`
+                : `Showing ${filtered.length} items`;
             document.getElementById('emptyState').classList.toggle('hidden', filtered.length > 0);
 
             document.getElementById('productsGrid').innerHTML = filtered.map(p => `
@@ -469,10 +492,10 @@
                     <div class="p-5 pt-3 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-lg font-extrabold text-enabi-dark">${formatPrice(p.priceSYP)}</span>
-                            <button onclick="openProductModal(${p.id})" class="text-xs font-bold text-rosegold-dark underline">التفاصيل</button>
+                            <button onclick="openProductModal(${p.id})" class="text-xs font-bold text-rosegold-dark underline">${currentLang === 'ar' ? 'التفاصيل' : 'Details'}</button>
                         </div>
                         <button onclick="addToCart(${p.id})" class="w-full bg-blush hover:bg-enabi text-enabi-dark hover:text-white font-bold text-sm py-2.5 rounded-xl transition-all">
-                            + أضف للسلة
+                            ${currentLang === 'ar' ? '+ أضف للسلة' : '+ Add to Cart'}
                         </button>
                     </div>
                 </div>
@@ -494,7 +517,7 @@
 
         function toggleCurrency() {
             currentCurrency = currentCurrency === 'SYP' ? 'USD' : 'SYP';
-            document.getElementById('currencyLabel').textContent = currentCurrency === 'SYP' ? 'ل.س' : 'USD';
+            document.getElementById('currencyLabel').textContent = currentCurrency === 'SYP' ? (currentLang === 'ar' ? 'ل.س' : 'SYP') : 'USD';
             renderGovernorates();
             renderProducts();
             renderCart();
@@ -505,6 +528,10 @@
             document.documentElement.lang = currentLang;
             document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
             document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+            document.getElementById('catalogTitle').textContent = currentLang === 'ar' ? 'تشكيلة عنابي المختارة' : 'ENABI Curated Collection';
+            document.getElementById('catalogSubtitle').textContent = currentLang === 'ar' ? 'اسحبي يميناً ويساراً للتنقل بين المنتجات' : 'Swipe left and right to browse products';
+            document.getElementById('heroCardNote').textContent = currentLang === 'ar' ? 'اختيارات موثوقة ومبيعات تتجاوز +50 طلباً لكل منتج' : 'Trusted picks with 50+ orders per product';
+            document.getElementById('currencyLabel').textContent = currentCurrency === 'SYP' ? (currentLang === 'ar' ? 'ل.س' : 'SYP') : 'USD';
             renderCategories();
             renderGovernorates();
             renderProducts();
@@ -552,7 +579,7 @@
         function renderCart() {
             const container = document.getElementById('cartItemsContainer');
             if (!cart.length) {
-                container.innerHTML = `<div class="text-center text-sm text-gray-500 py-10">السلة فارغة حالياً</div>`;
+                container.innerHTML = `<div class="text-center text-sm text-gray-500 py-10">${currentLang === 'ar' ? 'السلة فارغة حالياً' : 'Your cart is empty'}</div>`;
                 document.getElementById('cartSubtotal').textContent = formatPrice(0);
                 document.getElementById('cartShipping').textContent = formatPrice(0);
                 document.getElementById('cartTotal').textContent = formatPrice(0);
@@ -568,7 +595,7 @@
                     <div class="flex items-center gap-3 bg-white border border-blush-dark rounded-2xl p-3">
                         <img src="${p.image || ''}" alt="${p.nameAr}" class="w-14 h-14 object-contain rounded-xl bg-blush/40 p-1" onerror="this.style.display='none'">
                         <div class="flex-1 min-w-0">
-                            <div class="text-sm font-bold text-enabi-dark truncate">${p.nameAr}</div>
+                            <div class="text-sm font-bold text-enabi-dark truncate">${currentLang === 'ar' ? p.nameAr : p.nameEn}</div>
                             <div class="text-xs text-rosegold-dark">${formatPrice(p.priceSYP)}</div>
                         </div>
                         <div class="flex items-center gap-1.5">
@@ -585,12 +612,12 @@
             const total = subtotal + shipping;
 
             document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
-            document.getElementById('cartShipping').textContent = shipping === 0 ? 'مجاني' : formatPrice(shipping);
+            document.getElementById('cartShipping').textContent = shipping === 0 ? (currentLang === 'ar' ? 'مجاني' : 'Free') : formatPrice(shipping);
             document.getElementById('cartTotal').textContent = formatPrice(total);
         }
 
         function checkoutWhatsApp() {
-            if (!cart.length) return showToast('السلة فارغة');
+            if (!cart.length) return showToast(currentLang === 'ar' ? 'السلة فارغة' : 'Cart is empty');
             const name = document.getElementById('custName').value.trim();
             const phone = document.getElementById('custPhone').value.trim();
             const address = document.getElementById('custAddress').value.trim();
@@ -624,10 +651,10 @@
             if (!p) return;
             document.getElementById('modalVisual').innerHTML = `<img src="${p.image || ''}" alt="${p.nameAr}" class="max-h-56 object-contain rounded-2xl" onerror="this.outerHTML='<i class=\'fa-solid fa-sparkles text-6xl text-enabi\'></i>'">`;
             document.getElementById('modalSoldBadge').textContent = getSoldText(p.soldCount);
-            document.getElementById('modalTitle').textContent = p.nameAr;
-            document.getElementById('modalMeta').textContent = p.metaAr;
+            document.getElementById('modalTitle').textContent = currentLang === 'ar' ? p.nameAr : p.nameEn;
+            document.getElementById('modalMeta').textContent = currentLang === 'ar' ? p.metaAr : p.metaEn;
             document.getElementById('modalPrice').textContent = formatPrice(p.priceSYP);
-            document.getElementById('modalDesc').textContent = p.descAr;
+            document.getElementById('modalDesc').textContent = currentLang === 'ar' ? p.descAr : p.descEn;
             document.getElementById('modalAddBtn').onclick = () => { addToCart(p.id); closeProductModal(); };
             document.getElementById('productModal').classList.remove('hidden');
             document.getElementById('productModal').classList.add('flex');
