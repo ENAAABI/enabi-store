@@ -57,7 +57,7 @@
             font-family: 'Cairo', 'Tajawal', sans-serif;
             overflow-x: hidden;
         }
-        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar { width: 8px; height: 6px; }
         ::-webkit-scrollbar-track { background: #FFF0F5; }
         ::-webkit-scrollbar-thumb { background: #E57A9E; border-radius: 10px; }
         .glass-header {
@@ -191,7 +191,7 @@
                         </div>
                         <div class="text-center pt-4 pb-2 space-y-1.5">
                             <div class="font-serif text-xl tracking-widest text-enabi-dark">ENABI PINK</div>
-                            <p class="text-xs text-[#6D3B4D]">اختيارات موثوقة ومبيعات تتجاوز +50 طلباً شهرياً لكل منتج</p>
+                            <p class="text-xs text-[#6D3B4D]">اختيارات موثوقة ومبيعات تتجاوز +50 طلباً لكل منتج</p>
                         </div>
                     </div>
                 </div>
@@ -204,13 +204,15 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
                 <h2 id="catalogTitle" class="text-2xl sm:text-3xl font-extrabold text-enabi-dark">تشكيلة عنابي المختارة</h2>
-                <p id="catalogSubtitle" class="text-[#6D3B4D] text-sm mt-1">صور واضحة وعداد مبيعات يتحدث تلقائياً مع كل طلب</p>
+                <p id="catalogSubtitle" class="text-[#6D3B4D] text-sm mt-1">اسحبي يميناً ويساراً للتنقل بين المنتجات</p>
             </div>
             <div class="text-sm font-bold text-enabi-dark" id="productCountDisplay">عرض 0 منتج</div>
         </div>
 
         <div class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6" id="categoryTabs"></div>
-        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+        <!-- Horizontal Slider (Right/Left) for Mobile & Desktop -->
+        <div id="productsGrid" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-6 scroll-smooth"></div>
 
         <div id="emptyState" class="hidden bg-white rounded-3xl border border-blush-dark text-center py-16 px-4">
             <h3 class="text-lg font-bold text-enabi-dark">لم نجد منتجات مطابقة</h3>
@@ -399,12 +401,14 @@
                 ? Number(syp).toLocaleString('en-US') + (currentLang === 'ar' ? ' ل.س' : ' SYP')
                 : '$' + (syp / (settings.usdRate || 14000)).toFixed(2);
         }
+
         function getSoldText(count) {
             const safeCount = Math.max(50, Number(count) || 50);
             return currentLang === 'ar'
-                ? `تم بيع أكثر من ${safeCount} مرة خلال هذا الشهر`
-                : `Sold ${safeCount}+ times this month`;
+                ? `تم بيع أكثر من ${safeCount} مرة`
+                : `Sold ${safeCount}+ times`;
         }
+
         function showToast(msg) {
             const t = document.createElement('div');
             t.className = 'toast-anim bg-enabi-dark text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl';
@@ -434,18 +438,22 @@
             document.getElementById('emptyState').classList.toggle('hidden', filtered.length > 0);
 
             document.getElementById('productsGrid').innerHTML = filtered.map(p => `
-                <div class="glass-card rounded-3xl overflow-hidden card-hover flex flex-col justify-between">
+                <div class="snap-center shrink-0 w-[86%] sm:w-[320px] lg:w-[300px] glass-card rounded-3xl overflow-hidden card-hover flex flex-col justify-between">
                     <div>
-                        <div class="relative h-52 bg-blush/50 flex items-center justify-center p-3 cursor-pointer overflow-hidden" onclick="openProductModal(${p.id})">
-                            <span class="absolute top-3 start-3 z-10 bg-enabi text-white text-[11px] font-bold px-3 py-1 rounded-full">
+                        <div class="relative grid grid-cols-[16px_1fr_16px] items-center bg-[#FFF0F5]/70 h-52 cursor-pointer" onclick="openProductModal(${p.id})">
+                            <span class="absolute top-3 start-6 z-10 bg-enabi text-white text-[11px] font-bold px-3 py-1 rounded-full">
                                 ${currentLang === 'ar' ? p.badgeAr : p.badgeEn}
                             </span>
-                            <img src="${p.image || ''}" alt="${p.nameAr}"
-                                 class="w-full h-full object-contain hover:scale-105 transition-transform"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="hidden w-20 h-20 rounded-2xl bg-white items-center justify-center text-enabi text-3xl">
-                                <i class="fa-solid fa-sparkles"></i>
+                            <div class="h-full bg-[#F8D4E2]/60 border-e border-[#F3C6D8]"></div>
+                            <div class="h-full bg-white flex items-center justify-center p-3 overflow-hidden">
+                                <img src="${p.image || ''}" alt="${p.nameAr}"
+                                     class="max-h-full w-full object-contain hover:scale-105 transition-transform"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden w-20 h-20 rounded-2xl bg-blush/50 items-center justify-center text-enabi text-3xl">
+                                    <i class="fa-solid fa-sparkles"></i>
+                                </div>
                             </div>
+                            <div class="h-full bg-[#F8D4E2]/60 border-s border-[#F3C6D8]"></div>
                         </div>
                         <div class="p-5 pb-2">
                             <h3 class="font-bold text-enabi-dark text-base cursor-pointer" onclick="openProductModal(${p.id})">${currentLang === 'ar' ? p.nameAr : p.nameEn}</h3>
