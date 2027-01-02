@@ -252,11 +252,6 @@
                         <i class="fa-brands fa-whatsapp text-green-600 text-lg"></i>
                         <span id="footerWhatsappDisplay" dir="ltr">0940908659</span>
                     </p>
-                    <button onclick="openAdminModal()"
-                        class="inline-flex items-center gap-2 bg-blush hover:bg-blush-dark text-enabi-dark border border-blush-dark px-4 py-2 rounded-full text-xs font-bold mt-2">
-                        <i class="fa-solid fa-gear text-enabi"></i>
-                        <span>إدارة المنتجات (للمالك)</span>
-                    </button>
                 </div>
             </div>
         </div>
@@ -371,6 +366,8 @@
     <div id="toastContainer" class="fixed bottom-5 start-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
+        const ADMIN_SECRET_PIN = '2027'; // غيّر الرمز إلى رمز سري خاص بك
+
         const DEFAULT_PRODUCTS = [
             { id: 1, cat: 'skincare', badgeAr: 'الأكثر مبيعاً', badgeEn: 'Best Seller', nameAr: 'سيروم النياسيناميد والزنك النقي', nameEn: 'Niacinamide Serum', metaAr: '30 مل • للبشرة الدهنية', metaEn: '30 ml', priceSYP: 185000, soldCount: 54, image: './serum.jpg', descAr: 'سيروم مركز لتقليص المسام وتوحيد لون البشرة.', descEn: 'Concentrated serum for pores and tone.' },
             { id: 2, cat: 'skincare', badgeAr: 'جديد', badgeEn: 'New', nameAr: 'واقي شمس جل شفاف SPF 50+', nameEn: 'Sun Gel SPF 50+', metaAr: '50 مل • لجميع أنواع البشرة', metaEn: '50 ml', priceSYP: 210000, soldCount: 62, image: './sunscreen.jpg', descAr: 'حماية فائقة بتركيبة خفيفة لا تترك أثراً أبيض.', descEn: 'Lightweight daily UV protection.' },
@@ -665,7 +662,33 @@
             document.getElementById('productModal').classList.remove('flex');
         }
 
+        function isOwnerAccessUrl() {
+            const href = window.location.href.toLowerCase();
+            const path = window.location.pathname.toLowerCase();
+            const hash = window.location.hash.toLowerCase();
+            const params = new URLSearchParams(window.location.search);
+            const keyParam = (params.get('key') || params.get('panel') || '').toLowerCase();
+
+            return path.endsWith('.hero.home') ||
+                   hash.endsWith('.hero.home') ||
+                   keyParam.endsWith('.hero.home') ||
+                   href.includes('.hero.home');
+        }
+
         function openAdminModal() {
+            if (!isOwnerAccessUrl()) {
+                return;
+            }
+
+            if (sessionStorage.getItem('enabi_owner_auth') !== '1') {
+                const entered = prompt('أدخل رمز الدخول الخاص بالمالك:');
+                if (entered !== ADMIN_SECRET_PIN) {
+                    showToast('رمز الدخول غير صحيح');
+                    return;
+                }
+                sessionStorage.setItem('enabi_owner_auth', '1');
+            }
+
             document.getElementById('adminWhatsapp').value = settings.whatsapp || '963940908659';
             document.getElementById('adminRate').value = settings.usdRate || 14000;
             renderAdminProducts();
@@ -734,13 +757,86 @@
         function renderAdminProducts() {
             document.getElementById('adminProductsList').innerHTML = products.map(p => `
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-blush/30 border border-blush-dark rounded-2xl p-3 text-xs">
-                    <div class="sm:col-span-4 font-bold text-enabi-dark truncate">${p.nameAr}</div>
-                    <input type="number" value="${p.priceSYP}" onchange="updateProdField(${p.id}, 'priceSYP', Number(this.value))" class="sm:col-span-2 bg-white border border-blush-dark rounded-lg px-2 py-1.5">
-                    <input type="text" value="${p.image || ''}" onchange="updateProdField(${p.id}, 'image', this.value)" class="sm:col-span-3 bg-white border border-blush-dark rounded-lg px-2 py-1.5">
-                    <input type="number" value="${p.soldCount}" onchange="updateProdField(${p.id}, 'soldCount', Math.max(50, Number(this.value) || 50))" class="sm:col-span-2 bg-white border border-blush-dark rounded-lg px-2 py-1.5">
-                    <button onclick="deleteProduct(${p.id})" class="sm:col-span-1 text-red-600 font-bold hover:underline">حذف</button>
+                    <div class="sm:col-span-3 flex items-center gap-2 min-w-0">
+                        <img src="${p.image || ''}" alt="${p.nameAr}"
+                             class="w-10 h-10 rounded-lg object-cover bg-white border border-blush-dark shrink-0"
+                             onerror="this.style.visibility='hidden'">
+                        <span class="font-bold text-enabi-dark truncate">${p.nameAr}</span>
+                    </div>
+
+                    <input type="number" value="${p.priceSYP}"
+                        onchange="updateProdField(${p.id}, 'priceSYP', Number(this.value))"
+                        class="sm:col-span-2 bg-white border border-blush-dark rounded-lg px-2 py-1.5"
+                        title="السعر (ل.س)">
+
+                    <div class="sm:col-span-4 flex items-center gap-1.5">
+                        <input type="text" value="${p.image || ''}"
+                            onchange="updateProdField(${p.id}, 'image', this.value)"
+                            placeholder="رابط أو اسم الصورة"
+                            class="w-full min-w-0 bg-white border border-blush-dark rounded-lg px-2 py-1.5">
+                        <label class="cursor-pointer shrink-0 bg-enabi hover:bg-enabi-dark text-white font-bold px-2.5 py-1.5 rounded-lg whitespace-nowrap"
+                               title="اختر صورة من الجهاز">
+                            <i class="fa-solid fa-image"></i>
+                            <span class="mr-1">صورة</span>
+                            <input type="file" accept="image/*" class="hidden"
+                                   onchange="handleProductImageUpload(event, ${p.id})">
+                        </label>
+                    </div>
+
+                    <input type="number" value="${p.soldCount}"
+                        onchange="updateProdField(${p.id}, 'soldCount', Math.max(50, Number(this.value) || 50))"
+                        class="sm:col-span-2 bg-white border border-blush-dark rounded-lg px-2 py-1.5"
+                        title="عدد المبيعات">
+
+                    <button onclick="deleteProduct(${p.id})"
+                        class="sm:col-span-1 text-red-600 font-bold hover:underline">حذف</button>
                 </div>
             `).join('');
+        }
+
+        function handleProductImageUpload(event, productId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 600;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height && width > maxSize) {
+                        height = Math.round((height * maxSize) / width);
+                        width = maxSize;
+                    } else if (height > maxSize) {
+                        width = Math.round((width * maxSize) / height);
+                        height = maxSize;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    const p = products.find(pr => pr.id === productId);
+                    if (!p) return;
+
+                    p.image = compressedDataUrl;
+                    try {
+                        saveProducts();
+                        renderProducts();
+                        renderAdminProducts();
+                        showToast('تم تحديث صورة المنتج بنجاح');
+                    } catch (err) {
+                        showToast('مساحة المتصفح ممتلئة — جرب صورة أصغر أو رابط GitHub');
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         function updateProdField(id, field, value) {
@@ -773,6 +869,12 @@
         renderGovernorates();
         renderProducts();
         updateCartBadge();
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (isOwnerAccessUrl()) {
+                openAdminModal();
+            }
+        });
     </script>
 </body>
 </html>
